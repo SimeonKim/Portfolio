@@ -3,881 +3,562 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Simeon Kim · Mechanical Engineering &amp; Robotics Portfolio</title>
-<meta name="description" content="Yale mechanical engineering student. Robotics research at the Yale GRAB Lab, automation at panluminate, mechanism design, CNC manufacturing, and FRC robots. Seeking Summer 2027 robotics internships."/>
-<meta name="theme-color" content="#f6f3ed"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23965234'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='900' fill='%23fbfaf7' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E"/>
-<meta property="og:type" content="website"/>
-<meta property="og:title" content="Simeon Kim · Mechanical Engineering &amp; Robotics Portfolio"/>
-<meta property="og:description" content="Robotics research, automation, mechanism design, and CNC manufacturing. Seeking Summer 2027 robotics internships."/>
-<!-- Replace with the full absolute URL after deploying -->
-<meta property="og:image" content="images/Headshot%20photo%20SK.JPG"/>
-<meta name="twitter:card" content="summary_large_image"/>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Simeon Kim","jobTitle":"Mechanical Engineering Student","email":"mailto:simeon.kim@yale.edu","affiliation":{"@type":"CollegeOrUniversity","name":"Yale University"},"sameAs":["https://linkedin.com/in/simeon-kim-115855277"],"knowsAbout":["Mechanical Design","Robotics","SolidWorks","CNC Machining","FEA","Topology Optimization","Mechanism Design"]}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<title>Simeon Kim · Portfolio</title>
+<meta name="description" content="Mechanical engineering portfolio of Simeon Kim, Yale '30."/>
 <style>
-:root{--bg:#f6f3ed;--panel:#fbfaf7;--soft:#efe9df;--line:#ddd3c4;--ink:#23241f;--muted:#5d5f58;--accent:#965234;--accent-dark:#7a4128;--radius:14px;--max:1120px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Outfit',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{font-family:'Syne',sans-serif;line-height:1.12;margin:0;letter-spacing:-.015em}
-p{margin:0}
-a{color:inherit}
-img{display:block;max-width:100%}
-::selection{background:#d4a574;color:#2a1a0e}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:#222;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  .page{max-width:960px;margin:0 auto;padding:64px 24px 80px}
+  h1{font-size:32px;font-weight:600;margin:0 0 12px}
+  h2{font-size:20px;font-weight:600;margin:0 0 8px}
+  .note{color:#777;font-size:14px;margin:0 0 28px}
+  .intro p{margin:0 0 6px;color:#444;max-width:640px}
+  .links{margin-top:14px}
+  .links a{color:#222;margin-right:18px}
+  hr{border:0;border-top:1px solid #e5e5e5;margin:56px 0}
 
-.top{position:sticky;top:0;z-index:50;background:rgba(246,243,237,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
-.logo{font:800 20px 'Syne',sans-serif;color:var(--accent);text-decoration:none;flex-shrink:0}
-.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
-.nav a{padding:6px 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;white-space:nowrap}
-.nav a:hover{color:var(--accent);background:var(--soft)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 40px}
+  .thumb{position:relative;display:block;width:100%;padding:0;border:1px solid #e5e5e5;border-radius:4px;overflow:hidden;background:#f4f4f4;cursor:pointer;aspect-ratio:4/3}
+  .thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .2s}
+  .thumb:hover img{opacity:.85}
+  .thumb.drawing img{object-fit:contain;background:#fff;padding:8px}
+  .thumb.empty{display:flex;align-items:center;justify-content:center;color:#888;font-size:14px}
+  .badge{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;padding:4px 10px;border-radius:3px}
+  .project h3{font-size:18px;font-weight:600;margin:16px 0 2px}
+  .meta{font-size:14px;color:#777;margin:0 0 8px}
+  .project p.desc{margin:0;color:#333}
+  .more{display:inline-block;margin-top:10px;padding:0;border:0;background:none;font:inherit;font-size:15px;color:#222;text-decoration:underline;cursor:pointer}
+  .files{margin-top:8px;font-size:14px}
+  .files a{color:#222;margin-right:14px}
 
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font:700 14px 'Syne',sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
-.btn-primary{background:var(--accent);color:#fff}
-.btn-primary:hover{background:var(--accent-dark)}
-.btn-ghost{background:var(--panel);border-color:var(--line);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
-.btn-sm{padding:8px 16px;font-size:13px}
+  .row{display:grid;grid-template-columns:170px 1fr;gap:24px;margin-bottom:22px}
+  .row .date{font-size:14px;color:#777}
+  .row h3{font-size:16px;font-weight:600;margin:0}
+  .row .org{color:#555;margin:0 0 4px}
+  .row ul{margin:4px 0 0;padding-left:18px;color:#333}
+  .row li{margin-bottom:3px}
+  .list{margin:0;padding-left:18px;color:#333}
+  .list li{margin-bottom:6px}
+  .skills p{margin:0 0 8px;color:#333}
+  .skills b{font-weight:600}
+  footer{margin-top:64px;font-size:14px;color:#777}
+  footer a{color:#777}
 
-.hero{padding:64px 0 40px}
-.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(48px,7vw,86px);font-weight:800;margin:14px 0 20px;letter-spacing:-.03em}
-.hero h1 span{color:var(--accent)}
-.lede{font-size:19px;color:var(--muted);max-width:34em}
-.seeking{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 16px;border:1px solid #cdb594;background:#efe4d4;border-radius:999px;font-size:14px;font-weight:600;color:#4f3c2e}
-.seeking i{width:8px;height:8px;border-radius:50%;background:#3f9a62;box-shadow:0 0 0 3px rgba(63,154,98,.18);flex-shrink:0}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero-photo{max-width:360px;justify-self:end;width:100%;margin:0}
-.hero-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:18px;border:1px solid var(--line)}
-.hero-photo p{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.hero-photo p span:last-child{color:var(--accent)}
-.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:48px}
-.proof div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.proof strong{display:block;font:800 22px 'Syne',sans-serif;color:var(--accent);margin-bottom:4px}
-.proof span{font-size:14px;color:var(--muted);line-height:1.45;display:block}
+  #pv{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:10;overflow-y:auto;padding:40px 16px}
+  #pv.open{display:block}
+  .pv-box{position:relative;max-width:820px;margin:0 auto;background:#fff;border-radius:6px;padding:28px 32px 40px}
+  #pv-close{position:absolute;top:10px;right:14px;background:none;border:0;font-size:30px;line-height:1;cursor:pointer;color:#444}
+  .viewer{position:relative;background:#f4f4f4;border:1px solid #e5e5e5;border-radius:4px;margin:12px 0 10px;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+  .viewer img{max-width:100%;max-height:100%;object-fit:contain}
+  .viewer button{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.55);color:#fff;border:0;width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer}
+  #pv-prev{left:10px}
+  #pv-next{right:10px}
+  #pv-count{position:absolute;bottom:8px;right:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 8px;border-radius:3px}
+  .strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:20px}
+  .strip img{width:84px;height:60px;object-fit:cover;border:2px solid transparent;border-radius:3px;cursor:pointer;opacity:.7;flex-shrink:0}
+  .strip img.on{border-color:#222;opacity:1}
+  .pv-box h2{font-size:24px;margin:0}
+  .pv-box h4{font-size:16px;font-weight:600;margin:22px 0 4px}
+  .pv-box p{margin:0;color:#333}
 
-section{padding:80px 0}
-.alt{background:var(--panel);border-block:1px solid var(--line)}
-.section-head{margin-bottom:36px}
-.section-head h2{font-size:clamp(32px,4vw,44px);font-weight:800;margin-top:8px}
-.section-head p{color:var(--muted);max-width:42em;margin-top:12px}
-
-.now-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.now-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
-.now-card .when{font-size:13px;font-weight:600;color:var(--accent)}
-.now-card h3{font-size:24px;font-weight:800;margin:8px 0 4px}
-.now-card .org{color:var(--muted);font-size:15px;margin-bottom:14px}
-.now-card ul{margin:0 0 16px;padding-left:18px}
-.now-card li{margin-bottom:6px}
-
-.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center;padding:40px 0;border-top:1px solid var(--line)}
-.feature:first-of-type{border-top:0;padding-top:0}
-.feature:nth-of-type(even) .media{order:2}
-.media{position:relative;display:block;width:100%;aspect-ratio:16/10;border-radius:var(--radius);overflow:hidden;background:var(--soft);border:1px solid var(--line);padding:0;cursor:pointer}
-.media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.media:hover img{transform:scale(1.03)}
-.media.placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--accent)}
-.media.placeholder svg{width:96px;height:96px}
-.media.placeholder span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.media.sheet-img{background:#fff}
-.media.sheet-img img{object-fit:contain;padding:12px}
-.kicker{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.feature h3{font-size:clamp(24px,2.8vw,30px);font-weight:800;margin:10px 0 12px}
-.feature .summary{color:var(--muted)}
-.facts{display:grid;gap:10px;margin:20px 0}
-.facts div{display:grid;grid-template-columns:118px 1fr;gap:14px;font-size:15px}
-.facts dt{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);padding-top:3px}
-.facts dd{margin:0}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:5px;background:#eee7dc;color:#634c3e;border:1px solid rgba(150,82,52,.18);white-space:nowrap}
-.pdfs{display:flex;flex-wrap:wrap;gap:10px}
-.feature .pdfs{margin-top:16px}
-.link-btn{display:block;background:none;border:0;padding:0;margin-top:18px;font:700 15px 'Syne',sans-serif;color:var(--accent);cursor:pointer}
-.link-btn:hover{text-decoration:underline}
-
-.xp{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:24px 0;border-top:1px solid var(--line)}
-.xp:first-child{border-top:0;padding-top:0}
-.xp .when{font-size:14px;font-weight:600;color:var(--accent)}
-.xp h3{font-size:20px;font-weight:700}
-.xp .org{color:var(--muted);font-size:15px}
-.xp ul{margin:10px 0 0;padding-left:18px;font-size:15px;color:var(--muted)}
-.xp li{margin-bottom:5px}
-
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-.skills{display:grid;gap:18px}
-.skills div{border-left:2px solid var(--accent);padding-left:16px}
-.skills h3,.honors h3{font-size:16px;font-weight:700;margin-bottom:4px}
-.skills p{font-size:15px;color:var(--muted)}
-.honors{display:grid;gap:14px;list-style:none;margin:0;padding:0}
-.honors li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
-.honors p{font-size:14px;color:var(--muted)}
-
-.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
-.about-text h3{font-size:20px;font-weight:700;margin:22px 0 8px}
-.about-text p{color:var(--muted)}
-.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.photos button{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:1;cursor:zoom-in;background:var(--soft)}
-.photos img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.photos button:hover img{transform:scale(1.05)}
-.photos-cap{font-size:13px;color:var(--muted);margin-top:10px}
-
-.contact{text-align:center}
-.contact h2{font-size:clamp(36px,5vw,56px);font-weight:800;margin-top:10px}
-.contact h2 span{color:var(--accent)}
-.contact .lead{color:var(--muted);font-size:18px;max-width:34em;margin:16px auto 0}
-.contact .cta{justify-content:center}
-footer{border-top:1px solid var(--line);padding:28px 0;font-size:13px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
-footer a{text-decoration:none;margin-left:18px}
-footer a:hover{color:var(--accent)}
-
-.overlay{position:fixed;inset:0;z-index:200;visibility:hidden;pointer-events:none}
-.overlay.open{visibility:visible;pointer-events:auto}
-.scrim{position:absolute;inset:0;background:rgba(40,42,39,.45);backdrop-filter:blur(3px);opacity:0;transition:opacity .3s}
-.overlay.open .scrim{opacity:1}
-.sheet-panel{position:absolute;top:0;right:0;height:100%;width:100%;max-width:860px;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;transform:translateX(100%);transition:transform .4s cubic-bezier(.22,1,.36,1)}
-.overlay.open .sheet-panel{transform:none}
-.close{position:sticky;top:14px;float:right;margin:14px 14px -54px 0;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(251,250,247,.95);font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
-.close:hover{color:var(--accent)}
-.pv-hero{height:380px;background:var(--soft);overflow:hidden}
-.pv-hero img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
-.pv-body{padding:40px 44px 56px}
-.pv-body h2{font-size:30px;font-weight:800;margin:10px 0 16px}
-.pv-desc{color:var(--muted);line-height:1.8;white-space:pre-line;margin:22px 0 30px}
-.step{border-left:2px solid rgba(150,82,52,.45);padding-left:18px;margin-bottom:26px}
-.step h4{font-size:18px;font-weight:700;margin-bottom:6px}
-.step p{color:var(--muted);line-height:1.75}
-.pv-label{margin:30px 0 12px}
-.pv-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pv-gallery button{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/10;cursor:zoom-in;background:var(--soft)}
-.pv-gallery img{width:100%;height:100%;object-fit:cover}
-
-.lightbox{position:fixed;inset:0;z-index:500;background:rgba(28,28,25,.94);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;visibility:hidden;opacity:0;transition:opacity .2s}
-.lightbox.open{visibility:visible;opacity:1}
-.lightbox img{max-width:min(92vw,1200px);max-height:82vh;object-fit:contain;border-radius:10px}
-.lb-btn{position:absolute;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
-.lb-btn:hover{background:rgba(255,255,255,.24)}
-.lb-close{top:18px;right:18px}
-.lb-prev{left:18px;top:50%;transform:translateY(-50%)}
-.lb-next{right:18px;top:50%;transform:translateY(-50%)}
-.lb-count{color:rgba(255,255,255,.6);font-size:12px;font-weight:700;letter-spacing:.16em}
-
-@media (max-width:960px){
-  .hero-grid,.feature,.now-grid,.two-col,.about-grid{grid-template-columns:1fr}
-  .hero-photo{justify-self:start;max-width:300px}
-  .feature{gap:24px}
-  .feature:nth-of-type(even) .media{order:0}
-  .proof{grid-template-columns:1fr 1fr}
-  .xp{grid-template-columns:1fr;gap:6px}
-}
-@media (max-width:620px){
-  section{padding:60px 0}
-  .facts div{grid-template-columns:1fr;gap:2px}
-  .top .btn{display:none}
-  .pv-body{padding:28px 22px 44px}
-  .pv-hero{height:240px}
-  .pv-gallery{grid-template-columns:1fr}
-  footer a{margin:0 18px 0 0}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
-}
+  @media (max-width:700px){
+    .grid{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr;gap:2px}
+    .page{padding-top:40px}
+    .pv-box{padding:24px 18px 32px}
+  }
 </style>
 </head>
 <body>
+<div class="page">
 
-<header class="top">
-  <div class="wrap">
-    <a href="#top" class="logo" aria-label="Simeon Kim, back to top">SK</a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#now">Research &amp; Industry</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="btn btn-primary btn-sm" href="Simeon%20Kim%20-%20Resume%20(17).pdf" target="_blank" rel="noopener">Resume ↗</a>
-  </div>
-</header>
+  <header class="intro">
+    <h1>Simeon Kim</h1>
+    <p>Mechanical engineering and applied physics at Yale, class of 2030. Looking for a summer 2027 mechanical internship in robotics.</p>
+    <p>Right now I'm doing research in Yale's GRAB Lab and working on automation at panluminate through the Yale Helix Fellowship.</p>
+    <div class="links">
+      <a href="mailto:simeon.kim@yale.edu">simeon.kim@yale.edu</a>
+      <a href="https://linkedin.com/in/simeon-kim-115855277" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="Simeon%20Kim%20-%20Resume%20(17).pdf" target="_blank" rel="noopener">Resume</a>
+    </div>
+  </header>
 
-<main id="top">
+  <hr/>
 
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-grid">
+  <section>
+    <h2>Projects</h2>
+    <p class="note">Click any project to see more photos and a full write-up.</p>
+    <div class="grid">
+
+      <article class="project">
+        <button class="thumb" type="button" data-open="frc2026"><img src="images/frc2026-competition.webp" alt="2026 FRC robot" loading="lazy"/></button>
+        <h3>FRC robot, 2026</h3>
+        <p class="meta">Team 2658 · Onshape, SolidWorks</p>
+        <p class="desc">I designed 4 of the robot's 8 mechanisms, including the first turreted shooter in our team's history and a second-generation elevator, and led manufacturing and integration. After 2025's electrical failures, I laid out the electronics so they could be reached and fixed. I also moved our structure to bent sheet metal and used FEA and topology optimization on the structural plates. Our alliance won the CA District San Diego Event, the team's first event win since 2018 and only the second in its 18-year history.</p>
+        <button class="more" type="button" data-open="frc2026">See photos and details →</button>
+      </article>
+
+      <article class="project">
+        <button class="thumb empty" type="button" data-open="aperture">No photos available</button>
+        <h3>Iris aperture for Jeremy Fielding</h3>
+        <p class="meta">Contract · Feb–May 2026 · Fusion 360</p>
+        <p class="desc">Jeremy Fielding, an engineer with a YouTube channel of over a million subscribers, commissioned me to design an iris aperture mechanism for one of his videos. I took it from his brief to the final Fusion 360 model, with all the parts designed to be 3D printed, and delivered it on his timeline.</p>
+        <button class="more" type="button" data-open="aperture">See details →</button>
+      </article>
+
+      <article class="project">
+        <button class="thumb drawing" type="button" data-open="fan"><img src="drawings/fan-assembly-sheet-1.png" alt="Shop fan assembly drawing" loading="lazy"/></button>
+        <h3>Shop fan drawing package</h3>
+        <p class="meta">Palomar College · 2025 · Creo</p>
+        <p class="desc">An 18" shop fan with a tilting stand, modeled and drawn in Creo. The two-sheet assembly drawing has an exploded view, item balloons, and a 24-item BOM. I made a separate detail drawing for the motor mount with the material (6061-T6), finish, hole positions, and tolerances, so a machinist could make it from that sheet alone.</p>
+        <p class="files"><a href="drawings/sk5523-1000.pdf" target="_blank" rel="noopener">Assembly PDF</a><a href="drawings/sk5523-1002.pdf" target="_blank" rel="noopener">Motor mount PDF</a></p>
+        <button class="more" type="button" data-open="fan">See drawings and details →</button>
+      </article>
+
+      <article class="project">
+        <button class="thumb" type="button" data-open="frc2025"><img src="images/frc2025-competition.webp" alt="2025 FRC robot" loading="lazy"/></button>
+        <h3>FRC robot, 2025</h3>
+        <p class="meta">Team 2658 · Onshape, SolidWorks</p>
+        <p class="desc">I designed 4 of 7 mechanisms: the swerve drive, hopper, arm, and a two-stage cascading cable elevator. The elevator was only the second in our team's history and the first multi-stage one. I led manufacturing and worked with controls for the first time, tuning the arm with PID and feedforward. The cables kept coming off the lower pulleys and the electrical layout caused repeated failures, and fixing those drove most of my 2026 design.</p>
+        <button class="more" type="button" data-open="frc2025">See photos and details →</button>
+      </article>
+
+      <article class="project">
+        <button class="thumb" type="button" data-open="cnc"><img src="images/cnc-4axis-fixture.jpg" alt="Four-axis CNC fixture" loading="lazy"/></button>
+        <h3>CNC internship</h3>
+        <p class="meta">Kinetic CNC · Summer 2024 · HAAS, SolidWorks</p>
+        <p class="desc">I ran 4-axis HAAS mills on production jobs and machined hundreds of parts. On the side, I designed a fourth-axis fixture for razor heads and a snap-in 3D-printed fixture that replaced hand masking before sandblasting. When the shop didn't have CAD for one part, I measured the sample and rebuilt it in SolidWorks.</p>
+        <button class="more" type="button" data-open="cnc">See photos and details →</button>
+      </article>
+
+      <article class="project">
+        <button class="thumb" type="button" data-open="frc2024"><img src="images/frc2024-competition.jpg" alt="2024 FRC robot" loading="lazy"/></button>
+        <h3>FRC robot, 2024</h3>
+        <p class="meta">Team 2658 · SolidWorks</p>
+        <p class="desc">I designed 3 of 5 mechanisms and built the intake and shooter. I worked out the four-bar intake geometry with hand sketches and CAD before building, combined intake and indexing into one mechanism, and used FEA and topology optimization for the first time on structural plates. When the one-sided drive twisted the intake under load, I added a second motor. We ranked 4th of 51 teams in qualifications.</p>
+        <button class="more" type="button" data-open="frc2024">See photos and details →</button>
+      </article>
+
+      <article class="project">
+        <button class="thumb" type="button" data-open="cycloidal"><img src="images/cycloidal-drive.webp" alt="Cycloidal drive" loading="lazy"/></button>
+        <h3>Cycloidal drive</h3>
+        <p class="meta">Personal project · SolidWorks</p>
+        <p class="desc">A 14:1 cycloidal drive meant to be cheap and 3D printable. It uses two rotors so the forces from the eccentric cams cancel out, and printed shafts with skateboard bearings instead of machined pins. I haven't printed and tested it yet, so I don't have torque, backlash, or efficiency numbers.</p>
+        <button class="more" type="button" data-open="cycloidal">See photos and details →</button>
+      </article>
+
+      <article class="project">
+        <button class="thumb" type="button" data-open="elevators"><img src="images/extended_elevator.webp" alt="Elevator CAD model" loading="lazy"/></button>
+        <h3>Open-source elevators</h3>
+        <p class="meta">Personal project · SolidWorks · GitHub</p>
+        <p class="desc">When I was teaching myself mechanism design, I couldn't find good SolidWorks elevator models to learn from. So I worked them out from photos of real robots and made three: cable, chain, and belt driven. They're driven by equations so other teams can resize them, and they're up on GitHub.</p>
+        <button class="more" type="button" data-open="elevators">See photos and details →</button>
+      </article>
+
+      <article class="project">
+        <button class="thumb" type="button" data-open="prosthetic"><img src="images/prosthetics-leg1.jpg" alt="Topology-optimized prosthetic" loading="lazy"/></button>
+        <h3>Topology-optimized prosthetic</h3>
+        <p class="meta">Personal project · SolidWorks</p>
+        <p class="desc">A lower-limb prosthetic I shaped with topology optimization, trying to cut material while keeping it strong under walking loads. I used the solver result as a starting point and remodeled it into a usable part. It's separate from my Robard Bionics internship, and it's CAD only, not tested.</p>
+        <button class="more" type="button" data-open="prosthetic">See photos and details →</button>
+      </article>
+
+      <article class="project">
+        <button class="thumb" type="button" data-open="solar"><img src="images/solarpowerextended.png" alt="Solar tracker deployed" loading="lazy"/></button>
+        <h3>Truck-bed solar tracker</h3>
+        <p class="meta">Personal project · SolidWorks</p>
+        <p class="desc">I set two requirements: it had to fold down to fit in an F-150 Lightning bed, and it had to put out at least 900 W when deployed. A lead screw linkage tilts the panels, and the machined parts only need two-axis machining. It's sized for 1,000 W but modeled only, not built.</p>
+        <button class="more" type="button" data-open="solar">See photos and details →</button>
+      </article>
+
+      <article class="project">
+        <button class="thumb" type="button" data-open="frc2018"><img src="images/frc2018-full.webp" alt="Practice robot CAD" loading="lazy"/></button>
+        <h3>16-day robot CAD</h3>
+        <p class="meta">Personal project · SolidWorks</p>
+        <p class="desc">A full robot for the 2018 FRC game, modeled in 16 days during finals to practice top-down assembly. It has a 270° dead-axle arm with a 21:1 two-stage gearbox, a cable climber, a tank drive, and pneumatics. I ran static FEA on some of the structure. It was never built.</p>
+        <button class="more" type="button" data-open="frc2018">See photos and details →</button>
+      </article>
+
+    </div>
+  </section>
+
+  <hr/>
+
+  <section>
+    <h2 style="margin-bottom:24px">Experience</h2>
+
+    <div class="row">
+      <div class="date">Expected May 2030</div>
       <div>
-        <p class="eyebrow">Mechanical Engineering · Robotics</p>
-        <h1>Simeon <span>Kim</span></h1>
-        <p class="lede">I'm a first-year at Yale studying mechanical engineering and applied physics. I design mechanisms and see them through manufacturing, testing, and repair. Right now I'm a researcher in Yale's GRAB Lab and the automation engineer at panluminate through the Yale Helix Fellowship.</p>
-        <p class="seeking"><i aria-hidden="true"></i>Seeking Summer 2027 mechanical engineering internships in robotics</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="#projects">See my projects</a>
-          <a class="btn btn-ghost" href="Simeon%20Kim%20-%20Resume%20(17).pdf" target="_blank" rel="noopener">Resume ↗</a>
-          <a class="btn btn-ghost" href="mailto:simeon.kim@yale.edu">simeon.kim@yale.edu</a>
-        </div>
+        <h3>Yale University</h3>
+        <p class="org">B.S. Mechanical Engineering and B.S. Applied Physics</p>
+        <ul><li>Coursework: Fundamentals of Physics, Physics Lab with Python Data Analysis, Linear Algebra</li></ul>
       </div>
-      <figure class="hero-photo">
-        <img src="images/Headshot%20photo%20SK.JPG" alt="Portrait of Simeon Kim" fetchpriority="high" decoding="async"/>
-        <p><span>Yale '30 · New Haven</span><span>B.S. ME + Applied Physics</span></p>
-      </figure>
     </div>
-    <div class="proof">
-      <div><strong>GRAB Lab</strong><span>Undergraduate researcher at Yale, developing a flexure-based force sensor</span></div>
-      <div><strong>Helix Fellow</strong><span>1 of 19 fellows (8% acceptance); automation engineer at panluminate</span></div>
-      <div><strong>Client work</strong><span>Mechanism design commissioned by engineering YouTuber Jeremy Fielding (1M+ subscribers)</span></div>
-      <div><strong>CSWP +4</strong><span>SolidWorks Professional, plus Weldments, Sheet Metal, Surfacing, and Drawing Tools</span></div>
-    </div>
-  </div>
-</section>
 
-<section id="now" class="alt">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Now</p>
-      <h2>Research &amp; industry</h2>
-    </div>
-    <div class="now-grid">
-      <article class="now-card">
-        <p class="when">Nov 2026 – Present</p>
+    <div class="row">
+      <div class="date">Nov 2026 – Present</div>
+      <div>
         <h3>Undergraduate Researcher</h3>
-        <p class="org">GRAB Lab, Yale University · with PhD student Ben Dodson</p>
+        <p class="org">GRAB Lab, Yale University</p>
         <ul>
-          <li>Developing a flexure-based force sensor that infers applied force from visually measured displacement</li>
+          <li>Developing a flexure-based force sensor that measures force from visually measured displacement</li>
           <li>Designing flexure geometries in SolidWorks and using FEA to compare deflection and stress across geometries and materials</li>
         </ul>
-        <div class="tags"><span class="tag">Flexures</span><span class="tag">FEA</span><span class="tag">Sensing</span><span class="tag">SolidWorks</span></div>
-      </article>
-      <article class="now-card">
-        <p class="when">Oct 2026 – Present</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="date">Oct 2026 – Present</div>
+      <div>
         <h3>Automation Engineer Fellow</h3>
-        <p class="org">panluminate · Yale Helix Fellowship</p>
+        <p class="org">panluminate (Yale Helix Fellowship)</p>
         <ul>
-          <li>Selected as 1 of 19 Yale Helix Fellows (8% acceptance) and placed as the automation engineer at panluminate, a Yale spinout building a microscopy and tissue-processing platform for mapping the brain's neural circuitry</li>
-          <li>Designing and developing automation systems (details under NDA); trained in startup operations and venture development</li>
+          <li>Selected as 1 of 19 Helix Fellows (8% acceptance) and placed as the automation engineer at an early-stage Yale biotech startup</li>
+          <li>Designing and developing automation systems (details under NDA)</li>
         </ul>
-        <div class="tags"><span class="tag">Automation</span><span class="tag">Startup</span><span class="tag">Biotech hardware</span></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Projects</p>
-      <h2>What I've designed and built</h2>
-      <p>Team, internship, client, and independent work, newest first. Select any project for the full write-up, including what didn't work.</p>
-    </div>
-
-    <div class="proj-list">
-
-      <article class="feature">
-        <button class="media" type="button" data-open="frc2026" aria-label="Open the FRC 2026 robot write-up">
-          <img src="images/frc2026-competition.webp" alt="Team 2658's 2026 robot in competition" loading="lazy" decoding="async"/>
-        </button>
-        <div>
-          <p class="kicker">01 · FRC Team 2658 · 2026</p>
-          <h3>Turreted shooter and second-generation elevator</h3>
-          <p class="summary">I designed the team's first turreted shooter and an improved elevator. After a season of electrical failures, I laid out the wiring so it could be reached and repaired.</p>
-          <dl class="facts">
-            <div><dt>My role</dt><dd>Designed 4 of 8 mechanisms; led manufacturing and subsystem integration</dd></div>
-            <div><dt>Outcome</dt><dd>One electrical issue all season; more consistent parts from switching to sheet metal; won the CA District San Diego Event with our alliance</dd></div>
-            <div><dt>Limits</dt><dd>Turret cabling limits rotation to about 270°</dd></div>
-          </dl>
-          <div class="tags"><span class="tag">Onshape</span><span class="tag">SolidWorks</span><span class="tag">Sheet metal</span><span class="tag">Integration</span></div>
-          <button class="link-btn" type="button" data-open="frc2026">Read the write-up →</button>
-        </div>
-      </article>
-
-      <article class="feature">
-        <button class="media placeholder" type="button" data-open="aperture" aria-label="Open the iris aperture write-up">
-          <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-            <circle cx="60" cy="60" r="50"/>
-            <polygon points="78,60 69,75.6 51,75.6 42,60 51,44.4 69,44.4"/>
-            <line x1="78" y1="60" x2="51.3" y2="109.2"/><line x1="69" y1="75.6" x2="13" y2="77.1"/>
-            <line x1="51" y1="75.6" x2="21.7" y2="27.9"/><line x1="42" y1="60" x2="68.7" y2="10.8"/>
-            <line x1="51" y1="44.4" x2="107" y2="42.9"/><line x1="69" y1="44.4" x2="98.3" y2="92.1"/>
-          </svg>
-          <span>Images to follow</span>
-        </button>
-        <div>
-          <p class="kicker">02 · Client commission · Feb–May 2026</p>
-          <h3>Iris aperture mechanism for Jeremy Fielding</h3>
-          <p class="summary">Jeremy Fielding, an engineer and YouTube creator with over a million subscribers, commissioned a custom iris aperture mechanism for an upcoming video.</p>
-          <dl class="facts">
-            <div><dt>My role</dt><dd>Sole mechanical designer, from his brief to final Fusion 360 CAD</dd></div>
-            <div><dt>Outcome</dt><dd>Delivered on the client's timeline, with parts designed for 3D printing</dd></div>
-            <div><dt>Status</dt><dd>The video isn't published yet; images will follow</dd></div>
-          </dl>
-          <div class="tags"><span class="tag">Fusion 360</span><span class="tag">Mechanism</span><span class="tag">Client work</span></div>
-          <button class="link-btn" type="button" data-open="aperture">Read the write-up →</button>
-        </div>
-      </article>
-
-      <article class="feature">
-        <button class="media sheet-img" type="button" data-open="fan" aria-label="Open the shop fan drawing write-up">
-          <img src="drawings/fan-assembly-sheet-1.png" alt="Creo assembly drawing of an 18-inch industrial shop fan with exploded view and bill of materials" loading="lazy" decoding="async"/>
-        </button>
-        <div>
-          <p class="kicker">03 · Creo · Palomar College · 2025</p>
-          <h3>Industrial shop fan drawing package</h3>
-          <p class="summary">I modeled an 18-inch shop fan and tilting stand, then documented it so someone else could build it.</p>
-          <dl class="facts">
-            <div><dt>My role</dt><dd>Modeled the assembly and produced the full drawing set</dd></div>
-            <div><dt>Outcome</dt><dd>A two-sheet assembly drawing (exploded view, balloons, 24-item BOM) and a motor-mount detail with material, finish, hole positions, and tolerances</dd></div>
-          </dl>
-          <div class="tags"><span class="tag">Creo</span><span class="tag">Drawings</span><span class="tag">Tolerancing</span></div>
-          <div class="pdfs">
-            <a class="btn btn-ghost btn-sm" href="drawings/sk5523-1000.pdf" target="_blank" rel="noopener">Assembly drawing (PDF) ↗</a>
-            <a class="btn btn-ghost btn-sm" href="drawings/sk5523-1002.pdf" target="_blank" rel="noopener">Motor-mount detail (PDF) ↗</a>
-          </div>
-          <button class="link-btn" type="button" data-open="fan">Read the write-up →</button>
-        </div>
-      </article>
-
-      <article class="feature">
-        <button class="media" type="button" data-open="frc2025" aria-label="Open the FRC 2025 robot write-up">
-          <img src="images/frc2025-competition.webp" alt="Team 2658's 2025 robot in competition" loading="lazy" decoding="async"/>
-        </button>
-        <div>
-          <p class="kicker">04 · FRC Team 2658 · 2025</p>
-          <h3>Swerve drive, arm, and cascading cable elevator</h3>
-          <p class="summary">I designed the team's first two-stage cascading cable elevator, along with the swerve drivetrain, hopper, and arm. This was my first season working closely with controls.</p>
-          <dl class="facts">
-            <div><dt>My role</dt><dd>Designed 4 of 7 mechanisms; led manufacturing</dd></div>
-            <div><dt>Outcome</dt><dd>A compact elevator layout; tuned the arm with PID and feedforward</dd></div>
-            <div><dt>Limits</dt><dd>Cables slipped off the lower pulleys, service access was poor, and I under-planned the electrical layout. All three shaped the 2026 design.</dd></div>
-          </dl>
-          <div class="tags"><span class="tag">Swerve</span><span class="tag">Cable elevator</span><span class="tag">Controls</span></div>
-          <button class="link-btn" type="button" data-open="frc2025">Read the write-up →</button>
-        </div>
-      </article>
-
-      <article class="feature">
-        <button class="media" type="button" data-open="cnc" aria-label="Open the Kinetic CNC write-up">
-          <img src="images/cnc-4axis-fixture.jpg" alt="Four-axis CNC fixture" loading="lazy" decoding="async"/>
-        </button>
-        <div>
-          <p class="kicker">05 · Internship · Kinetic CNC · 2024</p>
-          <h3>Production machining and fixture design</h3>
-          <p class="summary">I worked on live commercial production on 4-axis HAAS mills and solved three design problems that came up on the shop floor.</p>
-          <dl class="facts">
-            <div><dt>My role</dt><dd>Ran 4-axis HAAS mills; designed fixtures; reverse-engineered a part that had no CAD model</dd></div>
-            <div><dt>Outcome</dt><dd>Hundreds of parts machined to spec; fixtures that improved part-to-part consistency and finish; a snap-in sandblasting fixture that replaced manual masking</dd></div>
-            <div><dt>Also</dt><dd>Machine setup and maintenance, GD&amp;T inspection</dd></div>
-          </dl>
-          <div class="tags"><span class="tag">HAAS 4-axis</span><span class="tag">Fixtures</span><span class="tag">GD&amp;T</span></div>
-          <button class="link-btn" type="button" data-open="cnc">Read the write-up →</button>
-        </div>
-      </article>
-
-      <article class="feature">
-        <button class="media" type="button" data-open="frc2024" aria-label="Open the FRC 2024 robot write-up">
-          <img src="images/frc2024-competition.jpg" alt="Team 2658's 2024 robot in competition" loading="lazy" decoding="async"/>
-        </button>
-        <div>
-          <p class="kicker">06 · FRC Team 2658 · 2024</p>
-          <h3>Four-bar intake and shooter testing</h3>
-          <p class="summary">I worked out the four-bar intake geometry in sketches and CAD and combined intake and indexing into one mechanism. When the one-sided drive twisted the structure, I added a motor on the opposite side.</p>
-          <dl class="facts">
-            <div><dt>My role</dt><dd>Designed 3 of 5 mechanisms; manufactured the intake and shooter; led testing of a teammate's shooter design</dd></div>
-            <div><dt>Outcome</dt><dd>Ranked 4th of 51 teams in qualifications; the robot survived multiple collisions</dd></div>
-            <div><dt>First time</dt><dd>Used FEA and topology optimization on structural plates</dd></div>
-          </dl>
-          <div class="tags"><span class="tag">Four-bar linkage</span><span class="tag">SolidWorks</span><span class="tag">Testing</span></div>
-          <button class="link-btn" type="button" data-open="frc2024">Read the write-up →</button>
-        </div>
-      </article>
-
-      <article class="feature">
-        <button class="media" type="button" data-open="cycloidal" aria-label="Open the cycloidal drive write-up">
-          <img src="images/cycloidal-drive.webp" alt="Cycloidal drive gearbox render" loading="lazy" decoding="async"/>
-        </button>
-        <div>
-          <p class="kicker">07 · Independent · Actuator design</p>
-          <h3>14:1 cycloidal drive</h3>
-          <p class="summary">A low-cost actuator designed to be made by 3D printing.</p>
-          <dl class="facts">
-            <div><dt>My role</dt><dd>Independent design in SolidWorks</dd></div>
-            <div><dt>Outcome</dt><dd>Two rotors cancel the radial loads from the eccentric cams; printed shafts and skateboard bearings replace machined pins</dd></div>
-            <div><dt>Next step</dt><dd>Print it and measure torque capacity, backlash, and efficiency</dd></div>
-          </dl>
-          <div class="tags"><span class="tag">Gearbox</span><span class="tag">SolidWorks</span><span class="tag">3D printing</span></div>
-          <button class="link-btn" type="button" data-open="cycloidal">Read the write-up →</button>
-        </div>
-      </article>
-
-      <article class="feature">
-        <button class="media" type="button" data-open="elevators" aria-label="Open the open-source elevators write-up">
-          <img src="images/extended_elevator.webp" alt="Extended elevator CAD model" loading="lazy" decoding="async"/>
-        </button>
-        <div>
-          <p class="kicker">08 · Independent · Open source</p>
-          <h3>Configurable elevator models</h3>
-          <p class="summary">When I was teaching myself mechanism design, I couldn't find usable elevator models, so I worked them out from photos of real robots and published my own.</p>
-          <dl class="facts">
-            <div><dt>My role</dt><dd>Independent design and publication</dd></div>
-            <div><dt>Outcome</dt><dd>Cable-, chain-, and belt-driven elevators, driven by SolidWorks equations so others can resize them; published on GitHub</dd></div>
-          </dl>
-          <div class="tags"><span class="tag">Parametric CAD</span><span class="tag">Open source</span></div>
-          <button class="link-btn" type="button" data-open="elevators">Read the write-up →</button>
-        </div>
-      </article>
-
-      <article class="feature">
-        <button class="media" type="button" data-open="prosthetic" aria-label="Open the prosthetic write-up">
-          <img src="images/prosthetics-leg1.jpg" alt="Topology-optimized lower-limb prosthetic" loading="lazy" decoding="async"/>
-        </button>
-        <div>
-          <p class="kicker">09 · Independent · Prosthetics</p>
-          <h3>Topology-optimized lower limb</h3>
-          <p class="summary">A lower-limb prosthetic shaped by its load paths instead of a block-like default.</p>
-          <dl class="facts">
-            <div><dt>My role</dt><dd>Independent design, separate from my Robard Bionics internship</dd></div>
-            <div><dt>Outcome</dt><dd>Ran topology optimization, then remodeled the solver output into a coherent part</dd></div>
-            <div><dt>Status</dt><dd>CAD concept; not clinically tested</dd></div>
-          </dl>
-          <div class="tags"><span class="tag">Topology opt.</span><span class="tag">FEA</span></div>
-          <button class="link-btn" type="button" data-open="prosthetic">Read the write-up →</button>
-        </div>
-      </article>
-
-      <article class="feature">
-        <button class="media" type="button" data-open="solar" aria-label="Open the solar tracker write-up">
-          <img src="images/solarpowerextended.png" alt="Solar tracking mechanism deployed" loading="lazy" decoding="async"/>
-        </button>
-        <div>
-          <p class="kicker">10 · Personal project · Mechanism</p>
-          <h3>Truck-bed solar tracker</h3>
-          <p class="summary">A panel-tilting mechanism that stows inside a pickup bed.</p>
-          <dl class="facts">
-            <div><dt>Requirements</dt><dd>Fits in an F-150 Lightning bed when stowed; delivers at least 900 W when deployed</dd></div>
-            <div><dt>Outcome</dt><dd>A lead-screw linkage, modeled at 1,000 W, with parts limited to two-axis machining</dd></div>
-            <div><dt>Status</dt><dd>Modeled, not built</dd></div>
-          </dl>
-          <div class="tags"><span class="tag">Linkage</span><span class="tag">Packaging</span></div>
-          <button class="link-btn" type="button" data-open="solar">Read the write-up →</button>
-        </div>
-      </article>
-
-      <article class="feature">
-        <button class="media" type="button" data-open="frc2018" aria-label="Open the full-robot CAD sprint write-up">
-          <img src="images/frc2018-full.webp" alt="Full-robot CAD model" loading="lazy" decoding="async"/>
-        </button>
-        <div>
-          <p class="kicker">11 · Independent · 16-day CAD sprint</p>
-          <h3>Full-robot CAD sprint</h3>
-          <p class="summary">A complete robot modeled top-down in 16 days, during finals, to practice system layout.</p>
-          <dl class="facts">
-            <div><dt>Scope</dt><dd>A 270° dead-axle arm with a 21:1 two-stage gearbox, a cable climber, a tank drive, and pneumatics; static FEA on structural parts</dd></div>
-            <div><dt>Status</dt><dd>Modeled, not built</dd></div>
-          </dl>
-          <div class="tags"><span class="tag">Top-down assembly</span><span class="tag">Gearbox</span></div>
-          <button class="link-btn" type="button" data-open="frc2018">Read the write-up →</button>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<section id="experience" class="alt">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Background</p>
-      <h2>Experience</h2>
-    </div>
-    <div>
-      <div class="xp">
-        <p class="when">Expected May 2030</p>
-        <div>
-          <h3>Yale University</h3>
-          <p class="org">B.S. Mechanical Engineering and B.S. Applied Physics</p>
-          <ul><li>Coursework: Fundamentals of Physics, Physics Lab with Python Data Analysis, Linear Algebra</li></ul>
-        </div>
-      </div>
-      <div class="xp">
-        <p class="when">Nov 2026 – Present</p>
-        <div>
-          <h3>Undergraduate Researcher</h3>
-          <p class="org">GRAB Lab, Yale University</p>
-          <ul><li>Flexure-based force sensor that reads force from visually measured displacement; flexure design and FEA in SolidWorks</li></ul>
-        </div>
-      </div>
-      <div class="xp">
-        <p class="when">Oct 2026 – Present</p>
-        <div>
-          <h3>Automation Engineer Fellow</h3>
-          <p class="org">panluminate · Yale Helix Fellowship (1 of 19 fellows, 8% acceptance)</p>
-          <ul><li>Design and develop automation systems at an early-stage Yale biotech spinout (details under NDA)</li></ul>
-        </div>
-      </div>
-      <div class="xp">
-        <p class="when">Feb 2026 – May 2026</p>
-        <div>
-          <h3>Mechanical Designer (Contract)</h3>
-          <p class="org">Jeremy Fielding</p>
-          <ul><li>Designed a custom 3D-printable iris aperture mechanism, from the client's brief to final Fusion 360 CAD, for an engineering channel with 1M+ subscribers</li></ul>
-        </div>
-      </div>
-      <div class="xp">
-        <p class="when">Jul 2025 – Sep 2025</p>
-        <div>
-          <h3>Prosthetics Design Intern</h3>
-          <p class="org">Robard Bionics</p>
-          <ul>
-            <li>Designed distal attachments in SolidWorks, modified a partial-finger (pinky) prosthesis, and refined the cosmetic shell of a lower-limb prosthesis</li>
-            <li>Attended client consultations to see how design decisions affect amputees' comfort and daily use</li>
-          </ul>
-        </div>
-      </div>
-      <div class="xp">
-        <p class="when">Jul 2024 – Aug 2024</p>
-        <div>
-          <h3>CNC Manufacturing Intern</h3>
-          <p class="org">Kinetic CNC</p>
-          <ul>
-            <li>Machined and finished hundreds of commercial parts to spec on 4-axis HAAS mills</li>
-            <li>Designed SolidWorks fixtures for machining and sandblasting that improved part-to-part consistency and finish</li>
-            <li>Inspected parts using GD&amp;T, reverse-engineered components, and performed routine machine maintenance</li>
-          </ul>
-        </div>
-      </div>
-      <div class="xp">
-        <p class="when">Sep 2022 – Jun 2026</p>
-        <div>
-          <h3>President &amp; Design Lead</h3>
-          <p class="org">FIRST Robotics Competition Team 2658 Σ-Motion · 100+ students</p>
-          <ul>
-            <li>Took over design on a team that built mostly with wood, reused parts, and limited tooling. I led design, prototyping, and build of three 2,000+ part robots in six-week seasons, designing 11 of 20 key mechanisms (2024–26)</li>
-            <li>Directed manufacturing from 2024, moved parts to sheet metal, cut robot cost 25%, and secured SolidWorks and Xometry sponsorships</li>
-            <li>The team went from ranking 4th of 51 in 2024 qualifications to its first event win since 2018 (2026 CA District San Diego Event), only the second in its 18-year history</li>
-            <li>Organized STEM workshops, showings, and speaker events</li>
-          </ul>
-        </div>
-      </div>
-      <div class="xp">
-        <p class="when">Jul 2023 – Jun 2026</p>
-        <div>
-          <h3>Head Design Mentor</h3>
-          <p class="org">FIRST Tech Challenge Team Mech-a-Mind</p>
-          <ul><li>Taught mechanism design, CAD, and build techniques to 9+ students; led the team to its best season on record: undefeated at its first two competitions against older teams, and ranked 7th in its league</li></ul>
-        </div>
-      </div>
-      <div class="xp">
-        <p class="when">Jan 2024 – Jun 2026</p>
-        <div>
-          <h3>Founder</h3>
-          <p class="org">EduEngineering</p>
-          <ul><li>Founded a program where students design and build fixes for problems in their own communities; grew it to schools in CA, OR, TX, and beyond, reaching 1,000+ students and faculty</li></ul>
-        </div>
       </div>
     </div>
-  </div>
-</section>
 
-<section>
-  <div class="wrap two-col">
-    <div>
-      <div class="section-head"><p class="eyebrow">Toolkit</p><h2>Skills</h2></div>
-      <div class="skills">
-        <div><h3>CAD &amp; analysis</h3><p>SolidWorks, Onshape, Creo, Fusion 360, Blender · FEA, topology optimization · GD&amp;T, assembly and detail drawings</p></div>
-        <div><h3>Mechanisms</h3><p>Linkages, cable/chain/belt elevators, gearboxes and cycloidal drives, swerve drivetrains, turrets, flexures</p></div>
-        <div><h3>Fabrication</h3><p>4-axis CNC (HAAS), manual mill and lathe, fixture design, sheet metal, 3D printing, laser cutting</p></div>
-        <div><h3>Programming</h3><p>Python, MATLAB, Java</p></div>
+    <div class="row">
+      <div class="date">Feb 2026 – May 2026</div>
+      <div>
+        <h3>Mechanical Designer (Contract)</h3>
+        <p class="org">Jeremy Fielding</p>
+        <ul><li>Designed a 3D-printable iris aperture mechanism for an engineering YouTube channel with 1M+ subscribers</li></ul>
       </div>
     </div>
-    <div>
-      <div class="section-head"><p class="eyebrow">Recognition</p><h2>Certifications &amp; honors</h2></div>
-      <ul class="honors">
-        <li><h3>CSWP + CSWP Advanced</h3><p>Weldments, Sheet Metal, Surfacing, Drawing Tools · also CSWA</p></li>
-        <li><h3>FIRST Dean's List Finalist, 2025</h3><p>Selected from team nominees at the regional level (team nominee in 2024)</p></li>
-        <li><h3>Yale Helix Fellow, 2026</h3><p>1 of 19 fellows, 8% acceptance</p></li>
-        <li><h3>National Merit Finalist · Salutatorian</h3><p>Rancho Bernardo High School, San Diego</p></li>
-        <li><h3>Modeling the Future Challenge Semifinalist</h3><p>Data modeling of permafrost thaw in Alaskan communities</p></li>
-      </ul>
-    </div>
-  </div>
-</section>
 
-<section id="about" class="alt">
-  <div class="wrap about-grid">
-    <div class="about-text">
-      <div class="section-head" style="margin-bottom:24px"><p class="eyebrow">About</p><h2>How I work</h2></div>
-      <h3>Why I build</h3>
-      <p>I like building things that are hard to build, but I care more about whether they help someone than whether they look impressive. When I catch myself chasing the project that would make me look smart instead of the one that would actually help, I ask who I'm really building it for. A prosthetic that fits right. A robot that finally works the way we designed it. A system, mechanical or human, that's a little less broken when I leave it than when I found it.</p>
-      <h3>How I think</h3>
-      <p>When something isn't working, I turn it over, question what I'm assuming, and keep asking why until I understand what I'm actually solving. The first problem I notice is rarely the real one. That's why my write-ups spend as much time on what failed as on what worked.</p>
-    </div>
-    <div>
-      <p class="eyebrow" style="margin-bottom:14px">Off the clock · Photography</p>
-      <div class="photos">
-        <button type="button" data-full="images/4R3A4434.JPG" aria-label="View photo: stone campus arch and lantern in fall"><img src="images/photos/4R3A4434-web.jpg" alt="" loading="lazy" decoding="async"/></button>
-        <button type="button" data-full="images/4R3A4435.JPG" aria-label="View photo: clock tower through autumn branches"><img src="images/photos/4R3A4435-web.jpg" alt="" loading="lazy" decoding="async"/></button>
-        <button type="button" data-full="images/4R3A4436.JPG" aria-label="View photo: Gothic arch framing an iron gate"><img src="images/photos/4R3A4436-web.jpg" alt="" loading="lazy" decoding="async"/></button>
-        <button type="button" data-full="images/4R3A4446.JPG" aria-label="View photo: carved stone entrance"><img src="images/photos/4R3A4446-web.jpg" alt="" loading="lazy" decoding="async"/></button>
-        <button type="button" data-full="images/4R3A4449.JPG" aria-label="View photo: autumn street"><img src="images/photos/4R3A4449-web.jpg" alt="" loading="lazy" decoding="async"/></button>
-        <button type="button" data-full="images/4R3A4457.JPG" aria-label="View photo: Gothic facade with yellow leaves"><img src="images/photos/4R3A4457-web.jpg" alt="" loading="lazy" decoding="async"/></button>
+    <div class="row">
+      <div class="date">Jul 2025 – Sep 2025</div>
+      <div>
+        <h3>Prosthetics Design Intern</h3>
+        <p class="org">Robard Bionics</p>
+        <ul>
+          <li>Designed distal attachments in SolidWorks, modified a partial-finger (pinky) prosthesis, and refined the cosmetic shell of a lower-limb prosthesis</li>
+          <li>Sat in on client consultations to see how design decisions affect amputees' comfort and daily use</li>
+        </ul>
       </div>
-      <p class="photos-cap">Around campus and New Haven.</p>
     </div>
-  </div>
-</section>
 
-<section id="contact" class="contact">
-  <div class="wrap">
-    <p class="eyebrow">Get in touch</p>
-    <h2>What should we <span>build next?</span></h2>
-    <p class="lead">I'm looking for Summer 2027 mechanical engineering internships in robotics, and for teams that enjoy hard questions as much as hard answers.</p>
-    <div class="cta">
-      <a class="btn btn-primary" href="mailto:simeon.kim@yale.edu">simeon.kim@yale.edu</a>
-      <a class="btn btn-ghost" href="https://linkedin.com/in/simeon-kim-115855277" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn btn-ghost" href="Simeon%20Kim%20-%20Resume%20(17).pdf" target="_blank" rel="noopener">Resume ↗</a>
+    <div class="row">
+      <div class="date">Jul 2024 – Aug 2024</div>
+      <div>
+        <h3>CNC Manufacturing Intern</h3>
+        <p class="org">Kinetic CNC</p>
+        <ul>
+          <li>Machined and finished hundreds of commercial parts to spec on 4-axis HAAS mills</li>
+          <li>Designed fixtures for machining and sandblasting that improved part-to-part consistency and finish</li>
+          <li>Inspected parts using GD&amp;T, reverse-engineered components, and did routine machine maintenance</li>
+        </ul>
+      </div>
     </div>
-  </div>
-</section>
-</main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Simeon Kim</span>
-    <span><a href="mailto:simeon.kim@yale.edu">Email</a><a href="https://linkedin.com/in/simeon-kim-115855277" target="_blank" rel="noopener">LinkedIn</a><a href="Simeon%20Kim%20-%20Resume%20(17).pdf" target="_blank" rel="noopener">Resume</a></span>
-  </div>
-</footer>
-
-<div class="overlay" id="overlay" aria-hidden="true">
-  <div class="scrim" id="scrim"></div>
-  <div class="sheet-panel" id="sheet" role="dialog" aria-modal="true" aria-labelledby="pv-title">
-    <button class="close" id="pv-close" type="button" aria-label="Close project">×</button>
-    <div class="pv-hero" id="pv-hero"></div>
-    <div class="pv-body">
-      <p class="kicker" id="pv-kicker"></p>
-      <h2 id="pv-title"></h2>
-      <div class="tags" id="pv-tags"></div>
-      <p class="pv-desc" id="pv-desc"></p>
-      <div id="pv-steps"></div>
-      <div id="pv-docs-wrap" hidden><p class="eyebrow pv-label">Drawing files</p><div class="pdfs" id="pv-docs"></div></div>
-      <div id="pv-gal-wrap" hidden><p class="eyebrow pv-label">Gallery</p><div class="pv-gallery" id="pv-gallery"></div></div>
+    <div class="row">
+      <div class="date">Sep 2022 – Jun 2026</div>
+      <div>
+        <h3>President &amp; Design Lead</h3>
+        <p class="org">FRC Team 2658 Σ-Motion</p>
+        <ul>
+          <li>Led design, prototyping, and build of three 2,000+ part robots on a 100+ student team, each in a 6-week build season</li>
+          <li>Designed 11 of 20 key mechanisms from 2024 to 2026 in SolidWorks and Onshape, including the team's first turreted shooter and first multi-stage elevator</li>
+          <li>Ran manufacturing from 2024 on and cut robot cost 25%; secured sponsorships from SolidWorks and Xometry</li>
+          <li>Won the 2026 CA District San Diego Event, the team's first event win since 2018 and second in its 18-year history</li>
+        </ul>
+      </div>
     </div>
-  </div>
+
+    <div class="row">
+      <div class="date">Jul 2023 – Jun 2026</div>
+      <div>
+        <h3>Head Design Mentor</h3>
+        <p class="org">FTC Team Mech-a-Mind</p>
+        <ul><li>Taught mechanical design, build techniques, and assembly to 9+ students; led the team to its best season on record: undefeated at its first two competitions and ranked 7th in its league</li></ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="date">Jan 2024 – Jun 2026</div>
+      <div>
+        <h3>Founder</h3>
+        <p class="org">EduEngineering</p>
+        <ul><li>Started a program where students design and build fixes for problems in their own communities; grew it to schools in CA, OR, TX, and beyond, reaching 1,000+ students and faculty</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <hr/>
+
+  <section>
+    <h2 style="margin-bottom:16px">Honors &amp; certifications</h2>
+    <ul class="list">
+      <li>CSWA, CSWP, and CSWP Advanced (Weldments, Drawing Tools, Sheet Metal, Surfacing)</li>
+      <li>Yale Helix Fellow, 2026 (1 of 19, 8% acceptance)</li>
+      <li>FIRST Dean's List Finalist, 2025 (Semifinalist, 2024)</li>
+      <li>National Merit Finalist</li>
+      <li>Salutatorian, Rancho Bernardo High School</li>
+      <li>Modeling the Future Challenge Semifinalist</li>
+    </ul>
+  </section>
+
+  <hr/>
+
+  <section class="skills">
+    <h2 style="margin-bottom:16px">Skills</h2>
+    <p><b>CAD &amp; analysis:</b> SolidWorks, Onshape, Creo, Fusion 360, Blender, FEA, topology optimization, GD&amp;T</p>
+    <p><b>Fabrication:</b> 4-axis CNC (HAAS), manual mill and lathe, 3D printing, laser cutting, sheet metal, fixture design</p>
+    <p><b>Programming:</b> Python, MATLAB, Java</p>
+  </section>
+
+  <footer>
+    <a href="mailto:simeon.kim@yale.edu">simeon.kim@yale.edu</a>
+  </footer>
 </div>
 
-<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image viewer">
-  <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Close image">×</button>
-  <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Previous image">‹</button>
-  <img id="lb-img" src="" alt=""/>
-  <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Next image">›</button>
-  <p class="lb-count" id="lb-count"></p>
+<div id="pv" role="dialog" aria-modal="true" aria-labelledby="pv-title">
+  <div class="pv-box">
+    <button id="pv-close" type="button" aria-label="Close">×</button>
+    <h2 id="pv-title"></h2>
+    <p class="meta" id="pv-meta"></p>
+    <div id="pv-media">
+      <div class="viewer">
+        <img id="pv-img" src="" alt=""/>
+        <button id="pv-prev" type="button" aria-label="Previous photo">‹</button>
+        <button id="pv-next" type="button" aria-label="Next photo">›</button>
+        <span id="pv-count"></span>
+      </div>
+      <div class="strip" id="pv-strip"></div>
+    </div>
+    <div id="pv-body"></div>
+    <p class="files" id="pv-files"></p>
+  </div>
 </div>
 
 <script>
 const P = {
   frc2026: {
-    title: `FRC 2026 Robot: Turreted Shooter and Elevator`,
-    kicker: `FRC Team 2658 · 2026 season (REBUILT)`,
-    tags: [`Onshape`,`SolidWorks`,`FEA`,`Topology optimization`,`Sheet metal`,`Turret`,`Integration`],
-    desc: `I designed four of the robot's eight mechanisms, including the team's first turreted shooter and a second-generation elevator, and led manufacturing and subsystem integration.\n\nEarlier seasons had shown me how much time electrical problems and awkward repairs take away from the rest of the team's work, so I paid more attention to electrical placement, labeling, and access. We had one electrical issue all season. I also moved more parts to sheet metal design and bending, which gave us more consistent parts than our earlier methods. The turret cable route still limited rotation to about 270 degrees, which is the first thing I would fix in another iteration. The season ended with our alliance winning the CA District San Diego Event, the team's first event win since 2018.`,
-    steps: [
-      [`Four mechanisms, built into one robot`, `I designed four of the eight core mechanisms, including the turreted shooter and the second-generation elevator, and handled manufacturing and integration. On a competition robot those pieces have to fit around the electrical system, the controls, and the people who assemble and repair it, so I treated integration as part of the design work.`],
-      [`Electrical access and reliability`, `Earlier seasons had recurring electrical failures, so I planned where components sat, how they were labeled, and whether the team could reach them during service. The system still wasn't perfect, and we had one electrical issue. But the robot was much easier to troubleshoot, and the repeated failures of the year before didn't come back.`],
-      [`The turret cable limit`, `Routing power and signals through a rotating turret created a hard packaging constraint: the cable path limited rotation to about 270 degrees. We accepted that for this version. It's a good example of a subsystem that works as designed but still imposes a cost on the whole system.`]
-    ],
-    imgs: [`images/frc2026-competition.webp`,`images/frc2026-robot.webp`,`images/frc2026-real.webp`,`images/frc2026-intake.webp`]
-  },
-  frc2025: {
-    title: `FRC 2025 Robot: Swerve, Arm, and Cascading Elevator`,
-    kicker: `FRC Team 2658 · 2025 season (Reefscape)`,
-    tags: [`Onshape`,`SolidWorks`,`Swerve`,`Cable elevator`,`PID + feedforward`,`FEA`],
-    desc: `In 2025 I designed four of the robot's seven mechanisms: the swerve drivetrain, hopper, arm, and the team's first two-stage cascading cable elevator. I also led manufacturing. The elevator made for a compact layout, but I underestimated how much attention cable retention, tensioning, and replacement access would need once the robot was used hard.\n\nThis was also my first season working closely with controls. We tried to stabilize the arm with PID and basic feedforward, but mechanical and controls integration happened late, and I didn't give the electrical layout enough attention. The resulting failures and difficult service access gave me concrete problems to solve in 2026 instead of vague goals like "make it more reliable."`,
-    steps: [
-      [`Why I chose the cascading elevator`, `I designed an off-center, two-stage elevator driven by a cascading cable. It packaged well and kept the assembly straightforward, and it was a new architecture for the team. It also made cable routing and tensioning critical: a compact design is only useful if it stays predictable after repeated use.`],
-      [`Where the design caused trouble`, `During use, cables could jump off the lower pulleys, and replacing them was hard because the surrounding structure left too little service access. The electrical system sat beneath the elevator, which compounded the problem. I had designed the pieces, but I hadn't made maintenance easy for the people working on the robot.`],
-      [`Mechanical and controls integration`, `I worked with PID and basic feedforward while we tried to settle the arm motion. Controls work started late, so mechanical changes and tuning competed for time. These weren't separate mistakes. They showed me that wiring access, cable replacement, and controls requirements have to be designed alongside mechanism geometry.`]
-    ],
-    imgs: [`images/frc2025-competition.webp`,`images/frc2025-render.webp`,`images/frc2025-cad.webp`,`images/frc2025-elevator.webp`,`images/frc2026-elevator.jpg`,`images/frc2026-coral.jpg`,`images/frc2026-chassis.jpg`,`images/frc2026-climber.jpg`]
-  },
-  frc2024: {
-    title: `FRC 2024 Robot: Four-Bar Intake and Shooter`,
-    kicker: `FRC Team 2658 · 2024 season (Crescendo)`,
-    tags: [`SolidWorks`,`Four-bar linkage`,`Intake`,`Shooter`,`FEA`,`Topology optimization`,`Fabrication`],
-    desc: `The 2024 robot is where I started working through mechanism geometry before committing to a build. I sketched and modeled a four-bar intake, checked its motion, and then combined intake and indexing into one mechanism. That kept the system simpler, but the first version was driven from only one side and twisted under load.\n\nI designed three of the team's five mechanisms and manufactured the intake and shooter. After the intake kept failing, I added a motor on the opposite side to balance the drive. A teammate developed the initial shooter design, and I led its physical testing. We found that vibration and mechanical play affected accuracy, so the shooter had to be treated as a moving assembly rather than a CAD model. The robot ranked 4th of 51 teams in qualifications, captained an alliance, and stayed in service through multiple collisions.`,
-    steps: [
-      [`Sketching the intake motion first`, `I used hand sketches and CAD to work out the four-bar geometry and check the motion before building. Combining the intake and indexer cut the number of separate mechanisms. I also used FEA and topology optimization for the first time on structural plates, removing material while keeping the parts suited to their loads.`],
-      [`A one-sided drive was not enough`, `The first intake was powered from one side. Under load, the uneven drive twisted the structure and caused repeated failures. I added a motor on the opposite side to balance the force. That fix came from watching the real assembly fail; the linkage geometry alone hadn't revealed the problem.`],
-      [`Testing the shooter as a physical system`, `I led prototype testing of a teammate's shooter design. Testing showed that vibration and mechanical play affected accuracy, so we had to look at how the assembled parts moved together, not only whether the CAD geometry was right.`]
-    ],
-    imgs: [`images/frc2024-competition.jpg`,`images/frc2024-competitionhang.webp`,`images/frc2024-intake-assembled.jpg`,`images/frc2024-intake-front.jpg`,`images/frc2024-linkage.jpg`,`images/frc2024-real.jpg`,`images/frc2024-shootergood.webp`]
-  },
-  fan: {
-    title: `Industrial Shop Fan: Assembly and Detail Drawings`,
-    kicker: `Creo · Engineering drawings · Palomar College · 2025`,
-    tags: [`Creo`,`Engineering drawings`,`Bill of materials`,`Tolerancing`,`6061-T6`],
-    desc: `I modeled an 18-inch industrial shop fan and tilting stand for the Palomar College industrial shop, then documented it in Creo. The drawing set had to explain both the full assembly and the parts needed to build it, so I made a two-sheet assembly drawing with an exploded view, item balloons, and a 24-item bill of materials.\n\nI also made a separate motor-mount detail drawing that calls out 6061-T6 aluminum and black anodize, along with hole sizes, positional dimensions, and tolerances. The assembly sheets show the overall envelope and tilt positions; the detail print gives a machinist what's needed to make the mount.`,
-    steps: [
-      [`Showing how the assembly fits together`, `The exploded view, balloons, and 24-item bill of materials tie each component to the parts list, and the second sheet shows the overall envelope and tilt positions. A reader can move from the assembled product to individual parts without guessing how they relate.`],
-      [`Giving the motor mount its own detail`, `The motor-mount drawing specifies material, finish, critical hole sizes, positional dimensions, and tolerances. I kept that manufacturing information off the assembly view so the mount can be read and made without crowding the overall drawing.`]
-    ],
-    imgs: [`drawings/fan-assembly-sheet-1.png`,`drawings/fan-assembly-sheet-2.png`,`drawings/fan-motor-mount.png`],
-    docs: [[`Fan assembly drawing · 2 sheets`,`drawings/sk5523-1000.pdf`],[`Motor-mount detail · 1 sheet`,`drawings/sk5523-1002.pdf`]]
-  },
-  cnc: {
-    title: `Production Machining and Fixture Design at Kinetic CNC`,
-    kicker: `Manufacturing internship · Summer 2024`,
-    tags: [`4-axis HAAS`,`SolidWorks`,`GD&T`,`Fixtures`,`Reverse engineering`,`3D printing`],
-    desc: `At Kinetic CNC I worked in live commercial production, around real machines, operators, and setups that had to repeat. I ran 4-axis HAAS mills and machined and finished hundreds of parts to spec. Alongside production, I designed fixtures and reverse-engineered a part for which the shop had no CAD model.\n\nEach design problem started with a practical obstacle on the shop floor. I rebuilt a missing model from a physical sample, designed a modular fixture for razor-head production using toe tabs on offset planes, and made a snap-in 3D-printed fixture for sandblasting. The models had to make sense to the person setting up the machine, not just look tidy in SolidWorks.`,
-    steps: [
-      [`Rebuilding a part from the sample`, `After the company that made a part was acquired, the shop couldn't get the original model. I measured the sample with calipers and rebuilt it in SolidWorks. The shape needed a loft and several angled extrusions, so I inferred the geometry from the measurements and the part's transitions.`],
-      [`Holding razor heads on the fourth axis`, `I designed a modular fixture that held commercial razor heads with toe tabs acting on offset planes, so the machine could reach features that would otherwise be hard to cut. I designed around how the operator would load and clamp the part as well as what the machine needed to reach.`],
-      [`Replacing repetitive masking`, `Before sandblasting, the handle needed protection while the center stayed exposed. I designed a compliant, snap-in 3D-printed fixture that replaced manual masking and made the setup repeatable. I also did machine setup and maintenance and dimensional inspection using GD&T.`]
-    ],
-    imgs: [`images/cnc-parts-foam.webp`,`images/cnc_handles.webp`,`images/reverse_engineering.png`,`images/cnc_project.webp`,`images/sandblaster_cnc.webp`,`images/cnc-parts-calipers.webp`]
+    title: `FRC robot, 2026`,
+    meta: `Team 2658 · 2026 season (REBUILT) · Onshape, SolidWorks`,
+    imgs: [`images/frc2026-competition.webp`,`images/frc2026-robot.webp`,`images/frc2026-real.webp`,`images/frc2026-intake.webp`],
+    body: [
+      [`What it was`, `Our robot for the 2026 FRC game, where robots score foam balls into a goal, cross obstacles, and climb a tower. We had six weeks to design and build it, on a team that mostly works with limited tooling and a tight budget.`],
+      [`What I designed`, `I designed 4 of the robot's 8 mechanisms. The biggest was the turreted shooter, the first turret in our team's history. I also designed a second-generation elevator that built on what I learned from the 2025 one. Beyond my own mechanisms, I led manufacturing and integrated all the subsystems into one robot.`],
+      [`Why a turret`, `A turret lets the shooter aim at the goal without turning the whole drivetrain, so the driver can keep moving while shooting. We had never built one, so it was a risk, but it fit the game well.`],
+      [`How I designed it`, `I started from the game rules and our strategy to set requirements for each mechanism. Then I blocked out the whole robot in Onshape so everything was packaged together before I detailed any parts. The hardest part of the turret was fitting the rotation, the shooter, and the cables running through it into the space the rest of the robot left. I used FEA to check the structural plates and topology optimization to take weight out of them. I designed most of the structure as bent sheet metal, which gave us much more consistent parts than our earlier methods.`],
+      [`Electrical`, `In 2025, electrical failures and hard-to-reach wiring cost us a lot of time. This year I planned where every electrical component went, labeled everything, and made sure people could actually get to it during repairs.`],
+      [`Results`, `We had one electrical issue all season. Our alliance won the CA District San Diego Event, the team's first event win since 2018 and only the second in its 18-year history.`],
+      [`What I'd change`, `The cables running through the turret limit it to about 270° of rotation. The turret worked well on its own, but the cable route cost the robot some capability. Next time I'd design the cable path first, before the rest of the turret.`]
+    ]
   },
   aperture: {
-    title: `Iris Aperture Mechanism for Jeremy Fielding`,
-    kicker: `Client commission · Feb–May 2026 · Fusion 360`,
-    tags: [`Fusion 360`,`Mechanism design`,`Designed for 3D printing`,`Client work`],
-    desc: `Jeremy Fielding, an engineer and YouTube creator with over a million subscribers, commissioned me to design a custom iris aperture mechanism for an upcoming video. I took the design from his brief through the final Fusion 360 model on a client timeline, and designed the parts to be 3D printed.\n\nThe video hasn't been published yet, so images will be added later. This entry describes the design scope and the client work; I didn't build or test the mechanism myself.`,
-    steps: [
-      [`From brief to CAD`, `I turned a client request into a concrete mechanical design and prepared the final Fusion 360 deliverable, working directly with the client and to his schedule.`]
-    ],
-    imgs: []
+    title: `Iris aperture for Jeremy Fielding`,
+    meta: `Contract · Feb–May 2026 · Fusion 360`,
+    imgs: [],
+    body: [
+      [`What it was`, `Jeremy Fielding is a mechanical engineer with a YouTube channel of over a million subscribers. He commissioned me to design a custom iris aperture mechanism for one of his videos.`],
+      [`What I did`, `I worked from his brief to the final Fusion 360 model and designed all the parts to be 3D printed. I designed it but didn't build or test it myself.`],
+      [`What I learned`, `Working from someone else's brief and schedule is different from designing for my own team, because the requirements and the deadline are set by the client.`]
+    ]
+  },
+  fan: {
+    title: `Shop fan drawing package`,
+    meta: `Palomar College · 2025 · Creo`,
+    imgs: [`drawings/fan-assembly-sheet-1.png`,`drawings/fan-assembly-sheet-2.png`,`drawings/fan-motor-mount.png`],
+    files: [[`Assembly drawing (PDF)`,`drawings/sk5523-1000.pdf`],[`Motor mount drawing (PDF)`,`drawings/sk5523-1002.pdf`]],
+    body: [
+      [`What it was`, `An 18" industrial shop fan with a tilting stand for the Palomar College industrial shop. I modeled it and made the drawing package in Creo.`],
+      [`What I did`, `The first sheet of the assembly drawing has an exploded view, item balloons, and a 24-item bill of materials. The second sheet shows the overall size and the tilt positions. I made a separate detail drawing for the motor mount that calls out 6061-T6 aluminum, black anodize, hole sizes, positional dimensions, and tolerances.`],
+      [`Why`, `The assembly drawing and the part drawing are for different people. Someone putting the fan together needs to see how the parts relate, and someone machining the mount needs dimensions and tolerances. Keeping them separate kept the assembly sheet readable.`]
+    ]
+  },
+  frc2025: {
+    title: `FRC robot, 2025`,
+    meta: `Team 2658 · 2025 season (Reefscape) · Onshape, SolidWorks`,
+    imgs: [`images/frc2025-competition.webp`,`images/frc2025-render.webp`,`images/frc2025-cad.webp`,`images/frc2025-elevator.webp`,`images/frc2026-elevator.jpg`,`images/frc2026-coral.jpg`,`images/frc2026-chassis.jpg`,`images/frc2026-climber.jpg`],
+    body: [
+      [`What it was`, `Our robot for the 2025 FRC game, built in a six-week season.`],
+      [`What I designed`, `I designed 4 of the 7 mechanisms: the swerve drive, the hopper, the arm, and the elevator. The elevator was only the second in our team's history and our first multi-stage one. I also led manufacturing.`],
+      [`How I designed the elevator`, `I went with a two-stage elevator driven by a cascading cable, so both stages extend together off one cable run. That kept it compact and simple to assemble. I placed it off-center to package around the other mechanisms. Since our team had never built a multi-stage elevator, I spent a lot of time on the cable routing and how the stages would slide against each other.`],
+      [`Controls`, `This was my first season working closely with the programmers. We tuned the arm with PID and basic feedforward to get it to hold position and move smoothly.`],
+      [`What went wrong`, `The cables kept jumping off the lower pulleys, and replacing them was hard because the structure around them blocked access. The electrical system sat under the elevator, which made it worse, and we had repeated electrical failures. Controls work also started late, so mechanical changes and tuning were fighting for the same time.`],
+      [`What I learned`, `I designed the parts but didn't make them easy to maintain. Cable retention, wiring access, and controls have to be planned along with the mechanism, not after. That's exactly what I focused on in 2026.`]
+    ]
+  },
+  cnc: {
+    title: `CNC internship`,
+    meta: `Kinetic CNC · Summer 2024 · HAAS, SolidWorks`,
+    imgs: [`images/cnc-4axis-fixture.jpg`,`images/cnc-parts-foam.webp`,`images/cnc_handles.webp`,`images/reverse_engineering.png`,`images/cnc_project.webp`,`images/sandblaster_cnc.webp`,`images/cnc-parts-calipers.webp`],
+    body: [
+      [`What it was`, `A summer internship at a production CNC shop making commercial parts.`],
+      [`What I did`, `I ran 4-axis HAAS mills and machined and finished hundreds of parts to spec. I also did machine setup, routine maintenance, and inspection using GD&T.`],
+      [`Reverse engineering`, `The company that made one of the shop's parts had been acquired, so there was no CAD for it. I measured the sample with calipers and rebuilt it in SolidWorks. The shape needed a loft and several angled extrusions, so I had to work out the geometry from the measurements and how the surfaces transitioned.`],
+      [`Fixtures`, `I designed a modular fourth-axis fixture that held razor heads with toe tabs on offset planes, so the machine could reach features that were otherwise hard to cut. I also made a snap-in, compliant 3D-printed fixture that masked the handle before sandblasting, which replaced masking by hand.`],
+      [`What I learned`, `A fixture has to work for the person loading it, not just for the machine. I had to think about how the operator would clamp the part, not only whether the tool could reach it.`]
+    ]
+  },
+  frc2024: {
+    title: `FRC robot, 2024`,
+    meta: `Team 2658 · 2024 season (Crescendo) · SolidWorks`,
+    imgs: [`images/frc2024-competition.jpg`,`images/frc2024-competitionhang.webp`,`images/frc2024-intake-assembled.jpg`,`images/frc2024-intake-front.jpg`,`images/frc2024-linkage.jpg`,`images/frc2024-real.jpg`,`images/frc2024-shootergood.webp`],
+    body: [
+      [`What it was`, `Our robot for the 2024 FRC game. This was the first season I worked out mechanism geometry before building anything.`],
+      [`What I designed`, `I designed 3 of the 5 mechanisms and built the intake and shooter. A teammate designed the shooter, and I led its testing.`],
+      [`How I designed the intake`, `I sketched the four-bar linkage by hand first, then modeled it in CAD to check how it moved through its range before we cut anything. I combined the intake and indexer into one mechanism so the robot had fewer separate systems to build and maintain. I also used FEA and topology optimization for the first time, on the structural plates, to remove material while keeping them strong enough for their loads.`],
+      [`What went wrong`, `The first intake was driven from only one side. Under load it twisted and kept failing, so I added a motor on the opposite side to balance it. Testing the shooter showed that vibration and play in the assembly were hurting accuracy.`],
+      [`Results and what I learned`, `The robot ranked 4th of 51 teams in qualifications and held up through a lot of collisions. Both problems only showed up once real parts were moving under load, even though the CAD looked fine. That's why I started testing assemblies earlier in the next two seasons.`]
+    ]
   },
   cycloidal: {
-    title: `14:1 Cycloidal Drive`,
-    kicker: `Independent project · Actuator design for low-cost 3D printing`,
-    tags: [`SolidWorks`,`Gearbox design`,`Actuators`,`3D printing`,`Cost optimization`],
-    desc: `I designed this 14:1 cycloidal drive in SolidWorks as a low-cost actuator that can be made by 3D printing. The key layout decision was to use two epicycloid rotors instead of one, so their radial forces from the eccentric cams cancel.\n\nI also kept the parts accessible. Instead of machined aluminum or steel pins, the design uses 3D-printed shafts and inexpensive skateboard bearings. I haven't yet measured torque capacity, backlash, or efficiency, and I'd need those numbers before making any claims about performance.`,
-    steps: [
-      [`Designing for an inexpensive build`, `Two rotors cancel the radial loads, and printed shafts with skateboard bearings replace machined metal pins. The goal was a useful mechanism that doesn't require precision metal parts.`],
-      [`What I still need to measure`, `This is a CAD and manufacturing concept, not a validated gearbox. Next steps are printing it, checking structural integrity, and measuring torque capacity, backlash, and efficiency.`]
-    ],
-    imgs: [`images/cycloidal-drive.webp`,`images/cycloidal-section.webp`]
+    title: `Cycloidal drive`,
+    meta: `Personal project · SolidWorks`,
+    imgs: [`images/cycloidal-drive.webp`,`images/cycloidal-section.webp`],
+    body: [
+      [`What it was`, `A 14:1 cycloidal drive designed to be cheap and 3D printable.`],
+      [`What I did`, `I used two epicycloid rotors instead of one so the radial forces from the eccentric cams cancel out. Instead of machined aluminum or steel pins, it uses 3D-printed shafts and cheap skateboard bearings.`],
+      [`Why`, `I wanted a high-reduction drive that someone could make without precision metal parts.`],
+      [`What's next`, `It's a design, not a tested gearbox. Next I'd print it, check the structure, and measure torque capacity, backlash, and efficiency before claiming anything about performance.`]
+    ]
   },
   elevators: {
-    title: `Open-Source Configurable Elevators`,
-    kicker: `Independent project · Open source · GitHub`,
-    tags: [`SolidWorks`,`Equations & variables`,`Elevators`,`Open source`],
-    desc: `When I was teaching myself FRC mechanism design, I couldn't find SolidWorks elevator models or tutorials that showed how these mechanisms were actually put together. I spent dozens of hours studying robot photos and debugging my own models until I understood how the parts related.\n\nI then built three configurable elevators (cable-driven, chain-driven, and two-stage belt-driven) and published them on GitHub. They use SolidWorks equations and variables, so other teams can resize them instead of starting from screenshots.`,
-    steps: [
-      [`Learning from what I could find`, `I worked out cable paths, chain runs, and belt routing from photos of real robots instead of copying a ready-made assembly.`],
-      [`Making the models adaptable`, `Equations and variables drive the key dimensions, so a team can resize each elevator for its own robot.`]
-    ],
-    imgs: [`images/extended_elevator.webp`,`images/Belt-driven_elevator.png`,`images/elevator_explodedview.webp`]
+    title: `Open-source elevators`,
+    meta: `Personal project · SolidWorks · GitHub`,
+    imgs: [`images/extended_elevator.webp`,`images/Belt-driven_elevator.png`,`images/elevator_explodedview.webp`],
+    body: [
+      [`What it was`, `Three configurable elevator models for FRC teams: cable driven, chain driven, and two-stage belt driven.`],
+      [`Why`, `When I was teaching myself mechanism design, I couldn't find SolidWorks elevator models or tutorials that showed how they actually went together. I spent dozens of hours studying robot photos and fixing my own models until it made sense.`],
+      [`What I did`, `I built the three models with SolidWorks equations and variables so other teams can change the dimensions for their own robot, and published them on GitHub.`],
+      [`What I learned`, `Working out cable paths, chain runs, and belt routing myself taught me a lot more than copying an existing assembly would have. It's also what gave me the background to design our team's first multi-stage elevator in 2025.`]
+    ]
   },
   prosthetic: {
-    title: `Topology-Optimized Lower-Limb Prosthetic`,
-    kicker: `Independent project · SolidWorks topology optimization`,
-    tags: [`SolidWorks`,`Topology optimization`,`FEA`,`Prosthetics`],
-    desc: `This is an independent SolidWorks project, separate from my internship at Robard Bionics. I used topology optimization to find a structure that follows the load paths through the part instead of keeping material everywhere in a block-like shape. The resulting form resembles bone, but that comes from the structural process, not from styling.\n\nThe goal was to reduce material while keeping the part strong under walking loads. I treated the solver output as a starting point and remodeled it into a usable part. This is a CAD design, not a clinically tested prosthesis.`,
-    steps: [
-      [`Letting the load paths shape the part`, `The optimization removed material from low-stress regions. I used the result as a design direction and remodeled it into a coherent part rather than treating the raw mesh as finished.`]
-    ],
-    imgs: [`images/prosthetics-leg1.jpg`,`images/prosthetics-leg2.jpg`,`images/prosthetics-leg3.jpg`]
+    title: `Topology-optimized prosthetic`,
+    meta: `Personal project · SolidWorks`,
+    imgs: [`images/prosthetics-leg1.jpg`,`images/prosthetics-leg2.jpg`,`images/prosthetics-leg3.jpg`],
+    body: [
+      [`What it was`, `A lower-limb prosthetic I designed on my own, separate from my Robard Bionics internship.`],
+      [`What I did`, `I ran topology optimization in SolidWorks to remove material from low-stress areas, so the shape follows the load paths instead of being a solid block. I then remodeled the result into a coherent part.`],
+      [`Why`, `The goal was to use less material while keeping the part strong under walking loads.`],
+      [`What I learned`, `The solver output isn't a finished part. It's a direction, and it still takes judgment to turn it into something that could be made and used. This is CAD only and hasn't been tested.`]
+    ]
   },
   solar: {
-    title: `Truck-Bed Solar Tracking Mechanism`,
-    kicker: `Personal project · SolidWorks · Mechanism design`,
-    tags: [`SolidWorks`,`Linkages`,`Lead screw`,`Packaging`,`Low cost`],
-    desc: `I set two requirements that had to work together. When stowed, the whole mechanism had to fit inside the bed of an F-150 Lightning, and when deployed it had to provide at least 900 watts. My SolidWorks model is sized for 1,000 W. I kept costs low and limited machined parts to two-axis machining.\n\nA lead-screw-driven linkage tilts the panels toward useful sun angles and folds back into the bed, so I modeled both the deployed and stowed configurations. The wattage is a design target; I haven't built the system or measured its output.`,
-    steps: [
-      [`Fitting the design to the truck`, `The truck bed was a packaging constraint, not just a mounting surface. Keeping both the stowed and deployed states in the model made the packaging and motion requirements visible at the same time.`],
-      [`Balancing power, cost, and manufacturing`, `The linkage and panel layout had to reach the power target while staying cheap and machinable on two axes.`]
-    ],
-    imgs: [`images/solarpowerextended.png`,`images/solarpowerclosed.webp`,`images/solarpowerframe.webp`]
+    title: `Truck-bed solar tracker`,
+    meta: `Personal project · SolidWorks`,
+    imgs: [`images/solarpowerextended.png`,`images/solarpowerclosed.webp`,`images/solarpowerframe.webp`],
+    body: [
+      [`What it was`, `A solar panel mechanism that folds into the bed of an F-150 Lightning.`],
+      [`Requirements`, `It had to fit completely inside the truck bed when stowed and put out at least 900 W when deployed. I also wanted it cheap, with machined parts that only need two-axis machining.`],
+      [`What I did`, `I designed a lead screw driven linkage that tilts the panels toward the sun and folds back into the bed. I modeled both the stowed and deployed positions so I could check the packaging and the motion at the same time. The model is sized for 1,000 W.`],
+      [`Status`, `It's modeled, not built, so the wattage is a design target, not a measured number.`]
+    ]
   },
   frc2018: {
-    title: `Full-Robot CAD Sprint`,
-    kicker: `Independent practice project · 16 days · Modeled during finals`,
-    tags: [`SolidWorks`,`Top-down assembly`,`Gearbox`,`Pneumatics`,`FEA`],
-    desc: `I modeled a complete FRC robot (for the 2018 game) in SolidWorks in 16 days, during finals, to practice a top-down assembly workflow and several kinds of mechanisms in one design. It was a CAD exercise, not a robot we built.\n\nThe main mechanisms were a 270-degree dead-axle arm with a 21:1 two-stage gearbox, a two-stage cable elevator for climbing, a tank drivetrain, and pneumatic arms. I chose a dead axle to keep the shaft from bending under load, and I ran static FEA on selected structural parts.`,
-    steps: [
-      [`Modeling the robot as a system`, `Top-down assembly let me see where choices in one subsystem took space from another.`],
-      [`A deliberately short deadline`, `Sixteen days forced me to decide which mechanisms and details deserved the most attention.`]
-    ],
-    imgs: [`images/frc2018-full.webp`,`images/frc2018-armrender.jpg`,`images/frc2018-cad.webp`,`images/frc2018extended.webp`]
+    title: `16-day robot CAD`,
+    meta: `Personal project · SolidWorks`,
+    imgs: [`images/frc2018-full.webp`,`images/frc2018-armrender.jpg`,`images/frc2018-cad.webp`,`images/frc2018extended.webp`],
+    body: [
+      [`What it was`, `A full robot for the 2018 FRC game that I modeled in 16 days, during finals.`],
+      [`Why`, `I wanted practice with top-down assembly and with a lot of different mechanisms in one design. The short deadline was on purpose.`],
+      [`What I did`, `The robot has a 270° arm on a dead axle with a 21:1 two-stage gearbox, a two-stage cable elevator for climbing, a tank drive, and pneumatic arms. I used a dead axle so the shaft wouldn't bend under load, and I ran static FEA on some of the structural parts.`],
+      [`What I learned`, `Modeling everything top-down showed me how much the subsystems compete for space. The deadline forced me to decide what actually deserved my time. It was never built.`]
+    ]
   }
 };
 
-const $ = id => document.getElementById(id);
-const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const overlay = $('overlay');
-let lastFocus = null;
-
-function openProject(id) {
-  const p = P[id]; if (!p) return;
-  lastFocus = document.activeElement;
-  const hero = $('pv-hero'); hero.innerHTML = '';
-  if (p.imgs.length) {
-    const img = mk('img'); img.src = p.imgs[0]; img.alt = p.title;
-    img.addEventListener('click', () => openLightbox(p.imgs, 0));
-    hero.append(img); hero.hidden = false;
-  } else hero.hidden = true;
-  $('pv-kicker').textContent = p.kicker;
-  $('pv-title').textContent = p.title;
-  const tags = $('pv-tags'); tags.innerHTML = '';
-  p.tags.forEach(t => tags.append(mk('span', 'tag', t)));
-  $('pv-desc').textContent = p.desc;
-  const steps = $('pv-steps'); steps.innerHTML = '';
-  (p.steps || []).forEach(([t, x]) => { const a = mk('article', 'step'); a.append(mk('h4', null, t), mk('p', null, x)); steps.append(a); });
-  const docs = $('pv-docs'); docs.innerHTML = '';
-  (p.docs || []).forEach(([label, url]) => { const a = mk('a', 'btn btn-ghost btn-sm', label + ' ↗'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; docs.append(a); });
-  $('pv-docs-wrap').hidden = !(p.docs && p.docs.length);
-  const gal = $('pv-gallery'); gal.innerHTML = '';
-  p.imgs.slice(1).forEach((src, i) => {
-    const b = mk('button'); b.type = 'button'; b.setAttribute('aria-label', 'View image ' + (i + 2) + ' of ' + p.imgs.length);
-    const im = mk('img'); im.src = src; im.alt = ''; im.loading = 'lazy';
-    b.append(im); b.addEventListener('click', () => openLightbox(p.imgs, i + 1)); gal.append(b);
-  });
-  $('pv-gal-wrap').hidden = p.imgs.length < 2;
-  overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-  $('sheet').scrollTop = 0;
-  $('pv-close').focus();
-}
-function closeProject() {
-  overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-  if (lastFocus) lastFocus.focus();
-}
-document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openProject(b.dataset.open)));
-$('pv-close').addEventListener('click', closeProject);
-$('scrim').addEventListener('click', closeProject);
-
-const lb = $('lightbox'), lbImg = $('lb-img');
-let lbList = [], lbI = 0;
-function showLb() {
-  lbImg.src = lbList[lbI];
-  $('lb-count').textContent = (lbI + 1) + ' / ' + lbList.length;
-  const multi = lbList.length > 1; $('lb-prev').hidden = !multi; $('lb-next').hidden = !multi;
-}
-function openLightbox(list, i) { lbList = list; lbI = i; showLb(); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; $('lb-close').focus(); }
-function closeLightbox() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); if (!overlay.classList.contains('open')) document.body.style.overflow = ''; }
-function stepLb(d) { lbI = (lbI + d + lbList.length) % lbList.length; showLb(); }
-$('lb-close').addEventListener('click', closeLightbox);
-$('lb-prev').addEventListener('click', e => { e.stopPropagation(); stepLb(-1); });
-$('lb-next').addEventListener('click', e => { e.stopPropagation(); stepLb(1); });
-lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
-
-document.addEventListener('keydown', e => {
-  if (lb.classList.contains('open')) {
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') stepLb(-1);
-    if (e.key === 'ArrowRight') stepLb(1);
-  } else if (overlay.classList.contains('open') && e.key === 'Escape') closeProject();
+document.querySelectorAll('.thumb[data-open]').forEach(t => {
+  const p = P[t.dataset.open];
+  if (p && p.imgs.length) {
+    const b = document.createElement('span');
+    b.className = 'badge';
+    b.textContent = 'View project · ' + p.imgs.length + (p.imgs.length === 1 ? ' photo' : ' photos');
+    t.appendChild(b);
+  }
 });
 
-const photoBtns = [...document.querySelectorAll('.photos button')];
-const photoList = photoBtns.map(b => b.dataset.full);
-photoBtns.forEach((b, i) => b.addEventListener('click', () => openLightbox(photoList, i)));
+const pv = document.getElementById('pv');
+const pvImg = document.getElementById('pv-img');
+const pvStrip = document.getElementById('pv-strip');
+let cur = null, idx = 0;
+
+function showImg() {
+  pvImg.src = cur.imgs[idx];
+  pvImg.alt = cur.title + ' photo ' + (idx + 1);
+  document.getElementById('pv-count').textContent = (idx + 1) + ' / ' + cur.imgs.length;
+  pvStrip.querySelectorAll('img').forEach((t, n) => t.classList.toggle('on', n === idx));
+  const multi = cur.imgs.length > 1;
+  document.getElementById('pv-prev').style.display = multi ? '' : 'none';
+  document.getElementById('pv-next').style.display = multi ? '' : 'none';
+  pvStrip.style.display = multi ? '' : 'none';
+}
+
+function openProject(id) {
+  cur = P[id]; idx = 0;
+  document.getElementById('pv-title').textContent = cur.title;
+  document.getElementById('pv-meta').textContent = cur.meta;
+
+  const media = document.getElementById('pv-media');
+  pvStrip.innerHTML = '';
+  if (cur.imgs.length) {
+    media.style.display = '';
+    cur.imgs.forEach((src, n) => {
+      const t = document.createElement('img');
+      t.src = src; t.alt = ''; t.loading = 'lazy';
+      t.addEventListener('click', () => { idx = n; showImg(); });
+      pvStrip.appendChild(t);
+    });
+    showImg();
+  } else {
+    media.style.display = 'none';
+  }
+
+  const body = document.getElementById('pv-body');
+  body.innerHTML = '';
+  if (!cur.imgs.length) {
+    const n = document.createElement('p');
+    n.className = 'meta'; n.textContent = 'No photos available.';
+    body.appendChild(n);
+  }
+  cur.body.forEach(([h, t]) => {
+    const hh = document.createElement('h4'); hh.textContent = h;
+    const pp = document.createElement('p'); pp.textContent = t;
+    body.append(hh, pp);
+  });
+
+  const files = document.getElementById('pv-files');
+  files.innerHTML = '';
+  (cur.files || []).forEach(([label, url]) => {
+    const a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label;
+    files.appendChild(a);
+  });
+
+  pv.classList.add('open');
+  pv.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProject() {
+  pv.classList.remove('open');
+  document.body.style.overflow = '';
+}
+function step(d) {
+  if (!cur || cur.imgs.length < 2) return;
+  idx = (idx + d + cur.imgs.length) % cur.imgs.length;
+  showImg();
+}
+
+document.querySelectorAll('[data-open]').forEach(b =>
+  b.addEventListener('click', () => openProject(b.dataset.open)));
+document.getElementById('pv-close').addEventListener('click', closeProject);
+document.getElementById('pv-prev').addEventListener('click', () => step(-1));
+document.getElementById('pv-next').addEventListener('click', () => step(1));
+pv.addEventListener('click', e => { if (e.target === pv) closeProject(); });
+document.addEventListener('keydown', e => {
+  if (!pv.classList.contains('open')) return;
+  if (e.key === 'Escape') closeProject();
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowRight') step(1);
+});
 </script>
 </body>
 </html>
