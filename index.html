@@ -91,6 +91,22 @@
     <div class="grid">
 
       <article class="project">
+        <button class="thumb empty" type="button" data-open="grab">Photos coming soon</button>
+        <h3>Vision-based force sensor</h3>
+        <p class="meta">GRAB Lab, Yale · Nov 2026–present · SolidWorks, FEA, 3D printing</p>
+        <p class="desc">I'm designing a flexure-based sensor that measures all six force and moment components on an object, most likely a finger, from how far the flexure visibly moves. I'm testing flexure geometries, chiral structures, and metamaterials in SolidWorks and FEA, then 3D printing prototypes. The hardest part so far is getting Fz, Mx, and My to produce displacements a camera can see from above.</p>
+        <button class="more" type="button" data-open="grab">See details →</button>
+      </article>
+
+      <article class="project">
+        <button class="thumb empty" type="button" data-open="panluminate">Photos coming soon</button>
+        <h3>Lab automation at panluminate</h3>
+        <p class="meta">Yale Helix Fellowship · Oct 2026–present</p>
+        <p class="desc">I'm the automation engineer at panluminate, an early-stage Yale biotech startup. I'm prototyping a machine that automatically stains expanded tissue samples with antibodies and washes them over several cycles. I'm also redesigning the sample holder for their new light sheet microscope. Both are meant to be sold commercially.</p>
+        <button class="more" type="button" data-open="panluminate">See details →</button>
+      </article>
+
+      <article class="project">
         <button class="thumb" type="button" data-open="frc2026"><img src="images/frc2026-competition.webp" alt="2026 FRC robot" loading="lazy"/></button>
         <h3>FRC robot, 2026</h3>
         <p class="meta">Team 2658 · Onshape, SolidWorks</p>
@@ -337,6 +353,30 @@
 
 <script>
 const P = {
+  grab: {
+    title: `Vision-based force sensor`,
+    meta: `GRAB Lab, Yale · Nov 2026–present · SolidWorks, FEA, 3D printing`,
+    note: `Photos and more info coming soon.`,
+    imgs: [],
+    body: [
+      [`What it is`, `A research project in Yale's GRAB Lab to build a sensor that measures force from mechanical displacement. A flexure deforms under load, a camera measures how far it moves, and that motion is used to work out the forces. The goal is to measure all six components, the three forces (Fx, Fy, Fz) and the three moments (Mx, My, Mz), on an object that will most likely be a finger.`],
+      [`What I'm doing`, `I'm designing flexure mechanisms in SolidWorks and using FEA to compare how different geometries and materials deflect and how much stress they take. I'm also looking into metamaterials, chiral structures, and out-of-plane geometries, and 3D printing prototypes to test the ideas that look promising.`],
+      [`The hard part so far`, `The camera looks at the sensor from above, in the xy plane. Fx, Fy, and Mz mostly move the flexure within that plane, so the camera can see them. Fz, Mx, and My mostly push it up, down, or tilt it, which barely shows up from above. The main challenge right now is finding a geometry that turns those three into displacements the camera can actually see.`],
+      [`Status`, `In progress. I'll add results, photos, and prototypes here as the project moves along.`]
+    ]
+  },
+  panluminate: {
+    title: `Lab automation at panluminate`,
+    meta: `Yale Helix Fellowship · Oct 2026–present`,
+    note: `Photos and more info coming soon.`,
+    imgs: [],
+    body: [
+      [`What it is`, `Through the Yale Helix Fellowship, I'm the automation engineer at panluminate, an early-stage Yale biotech startup. I'm working on two devices that are both meant to be sold commercially.`],
+      [`Antibody staining and washing machine`, `Staining expanded tissue samples with antibodies is slow and repetitive. Antibodies are pumped in, the tissue is washed, and this repeats for several cycles. I'm prototyping a machine that does the whole process automatically. It has to use as little antibody as possible, because antibodies are expensive. It also has to hold the samples at a controlled temperature, so the antibodies diffuse through the tissue faster and more completely. I'm currently looking at a peristaltic pump for moving the fluids, along with the other parts.`],
+      [`Light sheet microscope sample holder`, `I'm also redesigning the sample holder for panluminate's new light sheet microscope.`],
+      [`Status`, `Both are in the prototyping stage. I'll add more here as I'm able to share it.`]
+    ]
+  },
   frc2026: {
     title: `FRC robot, 2026`,
     meta: `Team 2658 · 2026 season (REBUILT) · Onshape, SolidWorks`,
@@ -520,7 +560,7 @@ function openProject(id) {
   body.innerHTML = '';
   if (!cur.imgs.length) {
     const n = document.createElement('p');
-    n.className = 'meta'; n.textContent = 'No photos available.';
+    n.className = 'meta'; n.textContent = cur.note || 'No photos available.';
     body.appendChild(n);
   }
   cur.body.forEach(([h, t]) => {
