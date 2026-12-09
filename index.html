@@ -4,69 +4,109 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Simeon Kim · Portfolio</title>
-<meta name="description" content="Mechanical engineering portfolio of Simeon Kim, Yale '30."/>
+<meta name="description" content="Portfolio of Simeon Kim, Yale '30."/>
+<meta property="og:title" content="Simeon Kim · Portfolio"/>
+<meta property="og:image" content="images/frc2026-competition.webp"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
+  :root{
+    --bg:#f6f5f1; --card:#fff; --ink:#17191e; --ink2:#41464f; --muted:#787d86;
+    --line:#e3e0d8; --line2:#cdc9be; --accent:#c2410c;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+    --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:#fff;color:#222;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-  .page{max-width:960px;margin:0 auto;padding:64px 24px 80px}
-  h1{font-size:32px;font-weight:600;margin:0 0 12px}
-  h2{font-size:20px;font-weight:600;margin:0 0 8px}
-  .note{color:#777;font-size:14px;margin:0 0 28px}
-  .intro p{margin:0 0 6px;color:#444;max-width:640px}
-  .links{margin-top:14px}
-  .links a{color:#222;margin-right:18px}
-  hr{border:0;border-top:1px solid #e5e5e5;margin:56px 0}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  a:hover{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .page{max-width:980px;margin:0 auto;padding:72px 24px 64px}
+  .mono{font-family:var(--mono);font-size:13px;color:var(--muted)}
 
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 40px}
-  .thumb{position:relative;display:block;width:100%;padding:0;border:1px solid #e5e5e5;border-radius:4px;overflow:hidden;background:#f4f4f4;cursor:pointer;aspect-ratio:4/3}
-  .thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .2s}
-  .thumb:hover img{opacity:.85}
-  .thumb.drawing img{object-fit:contain;background:#fff;padding:8px}
-  .thumb.empty{display:flex;align-items:center;justify-content:center;color:#888;font-size:14px}
-  .badge{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;padding:4px 10px;border-radius:3px}
-  .project h3{font-size:18px;font-weight:600;margin:16px 0 2px}
-  .meta{font-size:14px;color:#777;margin:0 0 8px}
-  .project p.desc{margin:0;color:#333}
-  .more{display:inline-block;margin-top:10px;padding:0;border:0;background:none;font:inherit;font-size:15px;color:#222;text-decoration:underline;cursor:pointer}
-  .files{margin-top:8px;font-size:14px}
-  .files a{color:#222;margin-right:14px}
+  /* Intro */
+  .intro h1{font-size:34px;font-weight:600;letter-spacing:-.02em;margin:0 0 14px}
+  .intro p{margin:0 0 6px;color:var(--ink2);max-width:640px}
+  .links{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}
 
-  .row{display:grid;grid-template-columns:170px 1fr;gap:24px;margin-bottom:22px}
-  .row .date{font-size:14px;color:#777}
+  /* Sections */
+  section{margin-top:72px}
+  .sec{display:flex;align-items:baseline;gap:14px;margin:0 0 28px;padding-bottom:10px;border-bottom:1px solid var(--line2)}
+  .sec h2{font-size:18px;font-weight:600;margin:0}
+
+  /* Project grid */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:48px 36px}
+  .project{position:relative}
+  .card-link{all:unset;cursor:pointer}
+  .card-link::after{content:"";position:absolute;inset:0;z-index:1}
+  .project:has(.card-link:focus-visible){outline:2px solid var(--accent);outline-offset:6px;border-radius:4px}
+  .thumb{position:relative;aspect-ratio:4/3;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#eeece6}
+  .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .project:hover .thumb img{transform:scale(1.03)}
+  .thumb.drawing img{object-fit:contain;background:#fff;padding:10px}
+  .count{position:absolute;right:10px;bottom:10px;background:rgba(23,25,30,.75);color:#fff;font:500 11px/1 var(--mono);padding:5px 7px;border-radius:3px}
+  .project.text{border-top:1px solid var(--line2);padding-top:14px}
+  .project.text h3{margin-top:0}
+  .project h3{font-size:18px;font-weight:600;margin:16px 0 2px;letter-spacing:-.01em}
+  .project:hover h3{color:var(--accent)}
+  .project .mono{margin:0 0 8px}
+  .project p.desc{margin:0;color:var(--ink2)}
+  .files{margin-top:8px;font-size:14px;display:flex;gap:16px}
+  .files a{position:relative;z-index:2}
+
+  /* Experience */
+  .row{display:grid;grid-template-columns:170px 1fr;gap:24px;margin-bottom:26px}
+  .row .mono{padding-top:2px}
   .row h3{font-size:16px;font-weight:600;margin:0}
-  .row .org{color:#555;margin:0 0 4px}
-  .row ul{margin:4px 0 0;padding-left:18px;color:#333}
+  .org{color:var(--ink2);margin:0 0 4px}
+  .row ul{margin:4px 0 0;padding-left:18px;color:var(--ink2)}
   .row li{margin-bottom:3px}
-  .list{margin:0;padding-left:18px;color:#333}
-  .list li{margin-bottom:6px}
-  .skills p{margin:0 0 8px;color:#333}
-  .skills b{font-weight:600}
-  footer{margin-top:64px;font-size:14px;color:#777}
-  footer a{color:#777}
 
-  #pv{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:10;overflow-y:auto;padding:40px 16px}
+  /* Honors & skills */
+  .list{margin:0;padding-left:18px;color:var(--ink2)}
+  .list li{margin-bottom:6px}
+  .skills p{margin:0 0 8px;color:var(--ink2)}
+  .skills b{font-weight:600;color:var(--ink)}
+
+  footer{margin-top:80px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  /* Project viewer */
+  #pv{position:fixed;inset:0;z-index:10;background:rgba(15,16,20,.55);overflow-y:auto;padding:40px 16px;display:none}
   #pv.open{display:block}
-  .pv-box{position:relative;max-width:820px;margin:0 auto;background:#fff;border-radius:6px;padding:28px 32px 40px}
-  #pv-close{position:absolute;top:10px;right:14px;background:none;border:0;font-size:30px;line-height:1;cursor:pointer;color:#444}
-  .viewer{position:relative;background:#f4f4f4;border:1px solid #e5e5e5;border-radius:4px;margin:12px 0 10px;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+  .pv-box{position:relative;max-width:820px;margin:0 auto;background:var(--card);border-radius:6px;padding:30px 36px 28px}
+  #pv-close{position:absolute;top:12px;right:14px;width:38px;height:38px;border:0;border-radius:50%;background:none;font-size:28px;line-height:1;cursor:pointer;color:var(--ink2)}
+  #pv-close:hover{background:var(--bg)}
+  .pv-box h2{font-size:24px;font-weight:600;letter-spacing:-.01em;margin:0 40px 4px 0}
+  .viewer{position:relative;background:#f1efe9;border-radius:4px;margin:18px 0 10px;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .viewer img{max-width:100%;max-height:100%;object-fit:contain}
-  .viewer button{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.55);color:#fff;border:0;width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer}
-  #pv-prev{left:10px}
-  #pv-next{right:10px}
-  #pv-count{position:absolute;bottom:8px;right:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 8px;border-radius:3px}
-  .strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:20px}
-  .strip img{width:84px;height:60px;object-fit:cover;border:2px solid transparent;border-radius:3px;cursor:pointer;opacity:.7;flex-shrink:0}
-  .strip img.on{border-color:#222;opacity:1}
-  .pv-box h2{font-size:24px;margin:0}
-  .pv-box h4{font-size:16px;font-weight:600;margin:22px 0 4px}
-  .pv-box p{margin:0;color:#333}
+  .nb{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 1px 8px rgba(0,0,0,.15)}
+  #pv-prev{left:10px} #pv-next{right:10px}
+  #pv-count{position:absolute;bottom:8px;right:10px;background:rgba(23,25,30,.75);color:#fff;font:500 11px/1 var(--mono);padding:5px 7px;border-radius:3px}
+  .strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin-bottom:6px}
+  .strip button{all:unset;cursor:pointer;flex-shrink:0;border:2px solid transparent;border-radius:3px;overflow:hidden;opacity:.6}
+  .strip button.on{border-color:var(--ink);opacity:1}
+  .strip button:focus-visible{outline:2px solid var(--accent)}
+  .strip img{width:84px;height:60px;object-fit:cover}
+  #pv-note{margin:14px 0 0}
+  .pv-box h4{font-size:15px;font-weight:600;margin:22px 0 4px}
+  .pv-box p{margin:0;color:var(--ink2)}
+  #pv-files{margin-top:18px;display:flex;gap:16px;font-size:15px}
+  .pv-nav{display:flex;justify-content:space-between;gap:16px;margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+  .pv-nav button{all:unset;cursor:pointer;color:var(--ink2)}
+  .pv-nav button:hover{color:var(--accent)}
+  .pv-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
   @media (max-width:700px){
+    .page{padding-top:44px}
     .grid{grid-template-columns:1fr}
     .row{grid-template-columns:1fr;gap:2px}
-    .page{padding-top:40px}
-    .pv-box{padding:24px 18px 32px}
+    #pv{padding:0}
+    .pv-box{border-radius:0;min-height:100%;padding:24px 18px}
   }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -74,137 +114,25 @@
 
   <header class="intro">
     <h1>Simeon Kim</h1>
-    <p>Mechanical engineering and applied physics at Yale, class of 2030. Looking for a summer 2027 mechanical internship in robotics.</p>
+    <p>Applied Physics and Mechanical Engineering at Yale, class of 2030. Incredibly interested in robotics, bionics/prosthetics, and physics (quantum, particle, optical).</p>
     <p>Right now I'm doing research in Yale's GRAB Lab and working on automation at panluminate through the Yale Helix Fellowship.</p>
     <div class="links">
       <a href="mailto:simeon.kim@yale.edu">simeon.kim@yale.edu</a>
       <a href="https://linkedin.com/in/simeon-kim-115855277" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="Simeon%20Kim%20-%20Resume%20(17).pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="images/Simeon_Kim_Resume.pdf" target="_blank" rel="noopener">Resume</a>
     </div>
   </header>
 
-  <hr/>
-
-  <section>
-    <h2>Projects</h2>
-    <p class="note">Click any project to see more photos and a full write-up.</p>
-    <div class="grid">
-
-      <article class="project">
-        <button class="thumb empty" type="button" data-open="grab">Photos coming soon</button>
-        <h3>Vision-based force sensor</h3>
-        <p class="meta">GRAB Lab, Yale · Nov 2026–present · SolidWorks, FEA, 3D printing</p>
-        <p class="desc">I'm designing a flexure-based sensor that measures all six force and moment components on an object, most likely a finger, from how far the flexure visibly moves. I'm testing flexure geometries, chiral structures, and metamaterials in SolidWorks and FEA, then 3D printing prototypes. The hardest part so far is getting Fz, Mx, and My to produce displacements a camera can see from above.</p>
-        <button class="more" type="button" data-open="grab">See details →</button>
-      </article>
-
-      <article class="project">
-        <button class="thumb empty" type="button" data-open="panluminate">Photos coming soon</button>
-        <h3>Lab automation at panluminate</h3>
-        <p class="meta">Yale Helix Fellowship · Oct 2026–present</p>
-        <p class="desc">I'm an automation engineering intern at panluminate, an early-stage biotech startup. I'm prototyping a machine that automatically stains expanded tissue samples with antibodies and washes them over several cycles. I'm also redesigning the sample holder for their new light sheet microscope. Both are meant to be sold commercially.</p>
-        <button class="more" type="button" data-open="panluminate">See details →</button>
-      </article>
-
-      <article class="project">
-        <button class="thumb" type="button" data-open="frc2026"><img src="images/frc2026-competition.webp" alt="2026 FRC robot" loading="lazy"/></button>
-        <h3>FRC robot, 2026</h3>
-        <p class="meta">Team 2658 · Onshape, SolidWorks</p>
-        <p class="desc">I designed 4 of the robot's 8 mechanisms, including the first turreted shooter in our team's history, and led manufacturing and integration. We had never built a turret, a shooter, or a working vision system before, and this robot had all three. I prototyped several shooter designs before settling on a flywheel with a brass inertia wheel and an adjustable hood, and put all the electronics where we could reach them. The turret can rotate about 355°, but we kept it at 270° because of cabling problems. Our alliance won the CA District San Diego Event, the team's first event win since 2018 and only the second in its 18-year history.</p>
-        <button class="more" type="button" data-open="frc2026">See photos and details →</button>
-      </article>
-
-      <article class="project">
-        <button class="thumb empty" type="button" data-open="aperture">No photos available</button>
-        <h3>Iris aperture for Jeremy Fielding</h3>
-        <p class="meta">Contract · Feb–May 2026 · Fusion 360</p>
-        <p class="desc">Jeremy Fielding, an engineer with a YouTube channel of over a million subscribers, commissioned me to design an iris aperture mechanism for one of his videos. I took it from his brief to the final Fusion 360 model, with all the parts designed to be 3D printed, and delivered it on his timeline.</p>
-        <button class="more" type="button" data-open="aperture">See details →</button>
-      </article>
-
-      <article class="project">
-        <button class="thumb drawing" type="button" data-open="fan"><img src="images/fan-assembly-sheet-1.png" alt="Shop fan assembly drawing" loading="lazy"/></button>
-        <h3>Shop fan drawing package</h3>
-        <p class="meta">Palomar College · 2025 · Creo</p>
-        <p class="desc">An 18" shop fan with a tilting stand, modeled and drawn in Creo. The two-sheet assembly drawing has an exploded view, item balloons, and a 24-item BOM. I made a separate detail drawing for the motor mount with the material (6061-T6), finish, hole positions, and tolerances, so a machinist could make it from that sheet alone.</p>
-        <p class="files"><a href="images/sk5523-1000.pdf" target="_blank" rel="noopener">Assembly PDF</a><a href="images/sk5523-1002.pdf" target="_blank" rel="noopener">Motor mount PDF</a></p>
-        <button class="more" type="button" data-open="fan">See drawings and details →</button>
-      </article>
-
-      <article class="project">
-        <button class="thumb" type="button" data-open="frc2025"><img src="images/frc2025-competition.webp" alt="2025 FRC robot" loading="lazy"/></button>
-        <h3>FRC robot, 2025</h3>
-        <p class="meta">Team 2658 · Onshape, SolidWorks</p>
-        <p class="desc">I designed 4 of 7 mechanisms: the swerve drive, hopper, arm, and a two-stage cascading cable elevator. The elevator was only the second in our team's history and our first multi-stage one. I picked a cascade rig because it had fewer lines to tension, was the easiest to program, and moved fast, and I ran FEA on the supports so it wouldn't tip or break. The cables kept coming off the lower pulleys and the electrical layout caused repeated failures, and fixing those drove most of my 2026 design.</p>
-        <button class="more" type="button" data-open="frc2025">See photos and details →</button>
-      </article>
-
-      <article class="project">
-        <button class="thumb" type="button" data-open="cnc"><img src="images/cnc-4axis-fixture.jpg" alt="Four-axis CNC fixture" loading="lazy"/></button>
-        <h3>CNC internship</h3>
-        <p class="meta">Kinetic CNC · Summer 2024 · HAAS, SolidWorks</p>
-        <p class="desc">Kinetic CNC makes high-end razors out of bronze, aluminum, and steel. I ran 4-axis HAAS mills on production jobs and machined hundreds of parts. On the side, I designed a fourth-axis fixture for razor heads and a snap-in 3D-printed fixture that replaced hand masking before sandblasting. When the shop didn't have CAD for one part, I measured the sample and rebuilt it in SolidWorks.</p>
-        <button class="more" type="button" data-open="cnc">See photos and details →</button>
-      </article>
-
-      <article class="project">
-        <button class="thumb" type="button" data-open="frc2024"><img src="images/frc2024-competition.jpg" alt="2024 FRC robot" loading="lazy"/></button>
-        <h3>FRC robot, 2024 (Neptune)</h3>
-        <p class="meta">Team 2658 · SolidWorks</p>
-        <p class="desc">I designed 3 of 5 mechanisms and built the intake and shooter. I designed the intake as a four-bar that also worked as the indexer, which cut out a whole mechanism and its motors. It reached outside the frame to pick up notes, swung back in to feed the shooter, and stayed low enough to drive under the stage. I used FEA and topology optimization on the linkages. The robot placed 4th at the San Diego Regional, the second-best finish in team history.</p>
-        <button class="more" type="button" data-open="frc2024">See photos and details →</button>
-      </article>
-
-      <article class="project">
-        <button class="thumb" type="button" data-open="cycloidal"><img src="images/cycloidal-drive.webp" alt="Cycloidal drive" loading="lazy"/></button>
-        <h3>Cycloidal drive</h3>
-        <p class="meta">Personal project · SolidWorks</p>
-        <p class="desc">A 14:1 cycloidal drive meant to be cheap and 3D printable. It uses two rotors so the forces from the eccentric cams cancel out, and printed shafts with skateboard bearings instead of machined pins. I haven't printed and tested it yet, so I don't have torque, backlash, or efficiency numbers.</p>
-        <button class="more" type="button" data-open="cycloidal">See photos and details →</button>
-      </article>
-
-      <article class="project">
-        <button class="thumb" type="button" data-open="elevators"><img src="images/extended_elevator.webp" alt="Elevator CAD model" loading="lazy"/></button>
-        <h3>Open-source elevators</h3>
-        <p class="meta">Personal project · SolidWorks · GitHub</p>
-        <p class="desc">When I was teaching myself mechanism design, I couldn't find good SolidWorks elevator models to learn from. So I worked them out from photos of real robots and made three: cable, chain, and belt driven. They're driven by equations so other teams can resize them, and they're up on GitHub.</p>
-        <button class="more" type="button" data-open="elevators">See photos and details →</button>
-      </article>
-
-      <article class="project">
-        <button class="thumb" type="button" data-open="prosthetic"><img src="images/prosthetics-leg1.jpg" alt="Topology-optimized prosthetic" loading="lazy"/></button>
-        <h3>Topology-optimized prosthetic</h3>
-        <p class="meta">Personal project · SolidWorks</p>
-        <p class="desc">A lower-limb prosthetic I shaped with topology optimization, trying to cut material while keeping it strong under walking loads. I used the solver result as a starting point and remodeled it into a usable part. It's separate from my Robard Bionics internship, and it's CAD only, not tested.</p>
-        <button class="more" type="button" data-open="prosthetic">See photos and details →</button>
-      </article>
-
-      <article class="project">
-        <button class="thumb" type="button" data-open="solar"><img src="images/solarpowerextended.png" alt="Solar tracker deployed" loading="lazy"/></button>
-        <h3>Truck-bed solar tracker</h3>
-        <p class="meta">Personal project · SolidWorks</p>
-        <p class="desc">Our robotics team was short on money, and our trailer sat out in the sun for days at every competition. I designed a solar tracker to power it that folds down into an F-150 Lightning bed and puts out 900 W when deployed. A lead screw linkage tilts the panels, and the machined parts only need two-axis machining.</p>
-        <button class="more" type="button" data-open="solar">See photos and details →</button>
-      </article>
-
-      <article class="project">
-        <button class="thumb" type="button" data-open="frc2018"><img src="images/frc2018-full.webp" alt="Practice robot CAD" loading="lazy"/></button>
-        <h3>16-day robot CAD</h3>
-        <p class="meta">Personal project · SolidWorks</p>
-        <p class="desc">A full robot for the 2018 FRC game, modeled in 16 days during finals to practice top-down assembly. It has a 270° dead-axle arm with a 21:1 two-stage gearbox, a cable climber, a tank drive, and pneumatics. I ran static FEA on some of the structure. It was never built.</p>
-        <button class="more" type="button" data-open="frc2018">See photos and details →</button>
-      </article>
-
-    </div>
+  <section id="projects">
+    <div class="sec"><h2>Projects</h2><span class="mono">click any project for photos and the full write-up</span></div>
+    <div class="grid" id="grid"></div>
   </section>
 
-  <hr/>
-
-  <section>
-    <h2 style="margin-bottom:24px">Experience</h2>
+  <section id="experience">
+    <div class="sec"><h2>Experience</h2></div>
 
     <div class="row">
-      <div class="date">Expected May 2030</div>
+      <div class="mono">Expected May 2030</div>
       <div>
         <h3>Yale University</h3>
         <p class="org">B.S. Mechanical Engineering and B.S. Applied Physics</p>
@@ -213,7 +141,7 @@
     </div>
 
     <div class="row">
-      <div class="date">Nov 2026 – Present</div>
+      <div class="mono">Nov 2026 – Present</div>
       <div>
         <h3>Undergraduate Researcher</h3>
         <p class="org">GRAB Lab, Yale University</p>
@@ -225,7 +153,7 @@
     </div>
 
     <div class="row">
-      <div class="date">Oct 2026 – Present</div>
+      <div class="mono">Oct 2026 – Present</div>
       <div>
         <h3>Automation Engineer Fellow</h3>
         <p class="org">panluminate (Yale Helix Fellowship)</p>
@@ -237,7 +165,7 @@
     </div>
 
     <div class="row">
-      <div class="date">Feb 2026 – May 2026</div>
+      <div class="mono">Feb 2026 – May 2026</div>
       <div>
         <h3>Mechanical Designer (Contract)</h3>
         <p class="org">Jeremy Fielding</p>
@@ -246,7 +174,7 @@
     </div>
 
     <div class="row">
-      <div class="date">Jul 2025 – Sep 2025</div>
+      <div class="mono">Jul 2025 – Sep 2025</div>
       <div>
         <h3>Prosthetics Design Intern</h3>
         <p class="org">Robard Bionics</p>
@@ -258,7 +186,7 @@
     </div>
 
     <div class="row">
-      <div class="date">Jul 2024 – Aug 2024</div>
+      <div class="mono">Jul 2024 – Aug 2024</div>
       <div>
         <h3>CNC Manufacturing Intern</h3>
         <p class="org">Kinetic CNC</p>
@@ -271,7 +199,7 @@
     </div>
 
     <div class="row">
-      <div class="date">Sep 2022 – Jun 2026</div>
+      <div class="mono">Sep 2022 – Jun 2026</div>
       <div>
         <h3>President &amp; Design Lead</h3>
         <p class="org">FRC Team 2658 Σ-Motion</p>
@@ -286,7 +214,7 @@
     </div>
 
     <div class="row">
-      <div class="date">Jul 2023 – Jun 2026</div>
+      <div class="mono">Jul 2023 – Jun 2026</div>
       <div>
         <h3>Head Design Mentor</h3>
         <p class="org">FTC Team Mech-a-Mind</p>
@@ -295,19 +223,17 @@
     </div>
 
     <div class="row">
-      <div class="date">Jan 2024 – Jun 2026</div>
+      <div class="mono">Jan 2024 – Jun 2026</div>
       <div>
         <h3>Founder</h3>
         <p class="org">EduEngineering</p>
-        <ul><li>Started a program where students design and build fixes for problems in their own communities; grew it to schools in CA, OR, TX, and beyond, reaching 1,000+ students and faculty</li></ul>
+        <ul><li>Started a program where students design and build fixes for problems in their own communities; grew it to schools in CA, OR, TX, and beyond, with an estimated reach of 1,000+ students and faculty</li></ul>
       </div>
     </div>
   </section>
 
-  <hr/>
-
   <section>
-    <h2 style="margin-bottom:16px">Honors &amp; certifications</h2>
+    <div class="sec"><h2>Honors &amp; certifications</h2></div>
     <ul class="list">
       <li>CSWA, CSWP, and CSWP Advanced (Weldments, Drawing Tools, Sheet Metal, Surfacing)</li>
       <li>Yale Helix Fellow, 2026 (1 of 19, 8% acceptance)</li>
@@ -318,10 +244,8 @@
     </ul>
   </section>
 
-  <hr/>
-
   <section class="skills">
-    <h2 style="margin-bottom:16px">Skills</h2>
+    <div class="sec"><h2>Skills</h2></div>
     <p><b>CAD &amp; analysis:</b> SolidWorks, Onshape, Creo, Fusion 360, Blender, FEA, topology optimization, GD&amp;T</p>
     <p><b>Fabrication:</b> 4-axis CNC (HAAS), manual mill and lathe, 3D printing, laser cutting, sheet metal, fixture design</p>
     <p><b>Programming:</b> Python, MATLAB, Java</p>
@@ -329,6 +253,7 @@
 
   <footer>
     <a href="mailto:simeon.kim@yale.edu">simeon.kim@yale.edu</a>
+    <span class="mono">© 2026 Simeon Kim</span>
   </footer>
 </div>
 
@@ -336,50 +261,32 @@
   <div class="pv-box">
     <button id="pv-close" type="button" aria-label="Close">×</button>
     <h2 id="pv-title"></h2>
-    <p class="meta" id="pv-meta"></p>
+    <p class="mono" id="pv-meta"></p>
     <div id="pv-media">
       <div class="viewer">
         <img id="pv-img" src="" alt=""/>
-        <button id="pv-prev" type="button" aria-label="Previous photo">‹</button>
-        <button id="pv-next" type="button" aria-label="Next photo">›</button>
+        <button class="nb" id="pv-prev" type="button" aria-label="Previous photo">‹</button>
+        <button class="nb" id="pv-next" type="button" aria-label="Next photo">›</button>
         <span id="pv-count"></span>
       </div>
       <div class="strip" id="pv-strip"></div>
     </div>
+    <p class="mono" id="pv-note"></p>
     <div id="pv-body"></div>
-    <p class="files" id="pv-files"></p>
+    <p id="pv-files"></p>
+    <div class="pv-nav">
+      <button id="pv-prevp" type="button"></button>
+      <button id="pv-nextp" type="button"></button>
+    </div>
   </div>
 </div>
 
 <script>
 const P = {
-  grab: {
-    title: `Vision-based force sensor`,
-    meta: `GRAB Lab, Yale · Nov 2026–present · SolidWorks, FEA, 3D printing`,
-    note: `Photos and more info coming soon.`,
-    imgs: [],
-    body: [
-      [`What it is`, `A research project in Yale's GRAB Lab to build a sensor that measures force from mechanical displacement. A flexure deforms under load, a camera measures how far it moves, and that motion is used to work out the forces. The goal is to measure all six components, the three forces (Fx, Fy, Fz) and the three moments (Mx, My, Mz), on an object that will most likely be a finger.`],
-      [`What I'm doing`, `I'm designing flexure mechanisms in SolidWorks and using FEA to compare how different geometries and materials deflect and how much stress they take. I'm also looking into metamaterials, chiral structures, and out-of-plane geometries, and 3D printing prototypes to test the ideas that look promising.`],
-      [`The hard part so far`, `The camera looks at the sensor from above, in the xy plane. Fx, Fy, and Mz mostly move the flexure within that plane, so the camera can see them. Fz, Mx, and My mostly push it up, down, or tilt it, which barely shows up from above. The main challenge right now is finding a geometry that turns those three into displacements the camera can actually see.`],
-      [`Status`, `In progress. I'll add results, photos, and prototypes here as the project moves along.`]
-    ]
-  },
-  panluminate: {
-    title: `Lab automation at panluminate`,
-    meta: `Yale Helix Fellowship · Oct 2026–present`,
-    note: `Photos and more info coming soon.`,
-    imgs: [],
-    body: [
-      [`What it is`, `Through the Yale Helix Fellowship, I'm the automation engineer at panluminate, an early-stage Yale biotech startup. I'm working on two devices that are both meant to be sold commercially.`],
-      [`Antibody staining and washing machine`, `Staining expanded tissue samples with antibodies is slow and repetitive. Antibodies are pumped in, the tissue is washed, and this repeats for several cycles. I'm prototyping a machine that does the whole process automatically. It has to use as little antibody as possible, because antibodies are expensive. It also has to hold the samples at a controlled temperature, so the antibodies diffuse through the tissue faster and more completely. I'm currently looking at a peristaltic pump for moving the fluids, along with the other parts.`],
-      [`Light sheet microscope sample holder`, `I'm also redesigning the sample holder for panluminate's new light sheet microscope.`],
-      [`Status`, `Both are in the prototyping stage. I'll add more here as I'm able to share it.`]
-    ]
-  },
   frc2026: {
     title: `FRC robot, 2026`,
     meta: `Team 2658 · 2026 season (REBUILT) · Onshape, SolidWorks`,
+    desc: `I designed 4 of the robot's 8 mechanisms, including the first turreted shooter in our team's history, and led manufacturing and integration. We had never built a turret, a shooter, or a working vision system before, and this robot had all three. Our alliance won the CA District San Diego Event.`,
     imgs: [`images/frc2026-competition.webp`,`images/frc2026-robot.webp`,`images/frc2026-real.webp`,`images/frc2026-intake.webp`],
     body: [
       [`What it was`, `Our robot for the 2026 FRC game, where robots collect foam balls, shoot them into a goal, cross obstacles, and climb. It has a 27" × 27" frame, the largest the rules allow, to fit as many balls as possible. It stows at 21.5" tall so it can drive under the field's 22" barrier.`],
@@ -393,44 +300,67 @@ const P = {
       [`What I'd change`, `The turret could rotate about 355°, but we kept it at 270°. The cables didn't have a defined path as it spun, so they shifted around in the cable chain and caught on things. A properly constrained cable path or a slip ring would have let us use the full range. Next time I'd design the cable routing first, before the rest of the turret.`]
     ]
   },
-  aperture: {
-    title: `Iris aperture for Jeremy Fielding`,
-    meta: `Contract · Feb–May 2026 · Fusion 360`,
+  grab: {
+    title: `Vision-based force sensor`,
+    meta: `GRAB Lab, Yale · Nov 2026–present · SolidWorks, FEA, 3D printing`,
+    desc: `I'm designing a flexure-based sensor that measures all six force and moment components on an object, most likely a finger, from how far the flexure visibly moves. I'm testing flexure geometries, chiral structures, and metamaterials in SolidWorks and FEA, then 3D printing prototypes.`,
+    note: `Photos and more info coming soon.`,
     imgs: [],
     body: [
-      [`What it was`, `Jeremy Fielding is a mechanical engineer with a YouTube channel of over a million subscribers. He commissioned me to design a custom iris aperture mechanism for one of his videos.`],
-      [`What I did`, `I worked from his brief to the final Fusion 360 model and designed all the parts to be 3D printed. I designed it but didn't build or test it myself.`],
-      [`What I learned`, `Working from someone else's brief and schedule is different from designing for my own team, because the requirements and the deadline are set by the client.`]
+      [`What it is`, `A research project in Yale's GRAB Lab to build a sensor that measures force from mechanical displacement. A flexure deforms under load, a camera measures how far it moves, and that motion is used to work out the forces. The goal is to measure all six components, the three forces (Fx, Fy, Fz) and the three moments (Mx, My, Mz), on an object that will most likely be a finger.`],
+      [`What I'm doing`, `I'm designing flexure mechanisms in SolidWorks and using FEA to compare how different geometries and materials deflect and how much stress they take. I'm also looking into metamaterials, chiral structures, and out-of-plane geometries, and 3D printing prototypes to test the ideas that look promising.`],
+      [`The hard part so far`, `The camera looks at the sensor from above, in the xy plane. Fx, Fy, and Mz mostly move the flexure within that plane, so the camera can see them. Fz, Mx, and My mostly push it up, down, or tilt it, which barely shows up from above. The main challenge right now is finding a geometry that turns those three into displacements the camera can actually see.`],
+      [`Status`, `In progress. I'll add results, photos, and prototypes here as the project moves along.`]
     ]
   },
-  fan: {
-    title: `Shop fan drawing package`,
-    meta: `Palomar College · 2025 · Creo`,
-    imgs: [`images/fan-assembly-sheet-1.png`,`images/fan-assembly-sheet-2.png`,`images/fan-motor-mount.png`],
-    files: [[`Assembly drawing (PDF)`,`images/sk5523-1000.pdf`],[`Motor mount drawing (PDF)`,`images/sk5523-1002.pdf`]],
+  panluminate: {
+    title: `Lab automation at panluminate`,
+    meta: `Yale Helix Fellowship · Oct 2026–present`,
+    desc: `I'm an automation engineering intern at panluminate, an early-stage biotech startup. I'm prototyping a machine that automatically stains expanded tissue samples with antibodies and washes them over several cycles, and redesigning the sample holder for their new light sheet microscope.`,
+    note: `Photos and more info coming soon.`,
+    imgs: [],
     body: [
-      [`What it was`, `An 18" industrial shop fan with a tilting stand for the Palomar College industrial shop. I modeled it and made the drawing package in Creo.`],
-      [`What I did`, `The first sheet of the assembly drawing has an exploded view, item balloons, and a 24-item bill of materials. The second sheet shows the overall size and the tilt positions. I made a separate detail drawing for the motor mount that calls out 6061-T6 aluminum, black anodize, hole sizes, positional dimensions, and tolerances.`],
-      [`Why`, `The assembly drawing and the part drawing are for different people. Someone putting the fan together needs to see how the parts relate, and someone machining the mount needs dimensions and tolerances. Keeping them separate kept the assembly sheet readable.`]
+      [`What it is`, `Through the Yale Helix Fellowship, I'm the automation engineer at panluminate, an early-stage Yale biotech startup. I'm working on two devices that are both meant to be sold commercially.`],
+      [`Antibody staining and washing machine`, `Staining expanded tissue samples with antibodies is slow and repetitive. Antibodies are pumped in, the tissue is washed, and this repeats for several cycles. I'm prototyping a machine that does the whole process automatically. It has to use as little antibody as possible, because antibodies are expensive. It also has to hold the samples at a controlled temperature, so the antibodies diffuse through the tissue faster and more completely. I'm currently looking at a peristaltic pump for moving the fluids, along with the other parts.`],
+      [`Light sheet microscope sample holder`, `I'm also redesigning the sample holder for panluminate's new light sheet microscope.`],
+      [`Status`, `Both are in the prototyping stage. I'll add more here as I'm able to share it.`]
     ]
   },
   frc2025: {
     title: `FRC robot, 2025`,
     meta: `Team 2658 · 2025 season (Reefscape) · Onshape, SolidWorks`,
+    desc: `I designed 4 of 7 mechanisms: the swerve drive, hopper, arm, and a two-stage cascading cable elevator, our team's first multi-stage elevator. The cables kept coming off the lower pulleys and the electrical layout caused repeated failures, and fixing those drove most of my 2026 design.`,
     imgs: [`images/frc2025-competition.webp`,`images/frc2025-render.webp`,`images/frc2025-cad.webp`,`images/frc2025-elevator.webp`,`images/frc2026-elevator.jpg`,`images/frc2026-coral.jpg`,`images/frc2026-chassis.jpg`,`images/frc2026-climber.jpg`],
     body: [
       [`What it was`, `Our robot for the 2025 FRC game, built in a six-week season.`],
       [`What I designed`, `I designed 4 of the 7 mechanisms: the swerve drive, the hopper, the arm, and the elevator. The elevator was only the second in our team's history and our first multi-stage one. I also led manufacturing.`],
-      [`Why a cascading cable elevator`, `Since it was our first multi-stage elevator, I wanted a design our build team could actually build and our programmers could actually control. A cascade rig has fewer lines to tension than a continuous one, it was the simplest option for both build and software, and the carriage moves faster. A cascade needs more force to lift, but we weren't lifting heavy loads, so that tradeoff was fine.`],
+      [`Layout`, `We put the elevator and hopper off-center on one side of the robot. That shortened the path between the human player station and the scoring location, and gave our driver, who was new, more room for error when lining up.`],
+      [`Why a cascading cable elevator`, `Since it was our first multi-stage elevator, I wanted a design our build team could actually build and our programmers could actually control. A cascade rig has fewer lines to tension than a continuous one, it was the simplest option for both build and software, and the carriage moves faster. A cascade needs more force to lift, but we weren't lifting heavy loads, so that tradeoff was fine. I did weight and torque calculations to size it.`],
+      [`Cable routing`, `My first pulley placement made the cable turn 90° in places the pulleys we had couldn't handle. I designed and 3D printed different pulley shapes until the routing worked.`],
       [`Analysis`, `I ran FEA and topology optimization on the elevator supports to make sure the elevator wouldn't tip or break, and on the drivetrain.`],
       [`Controls`, `This was my first season working closely with the programmers. We tuned the arm with PID and basic feedforward to get it to hold position and move smoothly.`],
       [`What went wrong`, `The cables kept jumping off the lower pulleys, and replacing them was hard because the structure around them blocked access. The electrical system sat under the elevator, which made it worse, and we had repeated electrical failures. Controls work also started late, so mechanical changes and tuning were fighting for the same time.`],
       [`What I learned`, `I designed the parts but didn't make them easy to maintain. Cable retention, wiring access, and controls have to be planned along with the mechanism, not after. That's exactly what I focused on in 2026.`]
     ]
   },
+  robard: {
+    title: `Prosthetics at Robard Bionics`,
+    meta: `Internship · Jul–Sep 2025 · SolidWorks`,
+    desc: `A partial-finger (pinky) prosthesis couldn't grip hard enough to hold objects reliably. I changed its length and dimensions and reworked the internal routing to get more leverage. I also designed distal attachments and refined the cosmetic shell of a lower-limb prosthesis.`,
+    note: `No photos available.`,
+    imgs: [],
+    body: [
+      [`What it was`, `A summer internship at Robard Bionics, working on upper- and lower-limb prosthetic parts.`],
+      [`Partial-finger prosthesis`, `The original pinky prosthesis struggled to produce enough grip force to hold objects reliably. I changed its length and dimensions and adjusted the internal routing to improve the mechanical leverage and how force is transmitted to the finger.`],
+      [`Other parts`, `I designed distal attachments in SolidWorks and refined the cosmetic shell of a lower-limb prosthesis.`],
+      [`Client consultations`, `I sat in on consultations with clients. Seeing how fit, comfort, and everyday use came up in those conversations changed how I think about design decisions that look small in CAD.`],
+      [`Status`, `The pinky change was a design modification. I don't know whether it has been fitted for a patient.`]
+    ]
+  },
   cnc: {
     title: `CNC internship`,
     meta: `Kinetic CNC · Summer 2024 · HAAS, SolidWorks`,
+    desc: `Kinetic CNC makes high-end razors out of bronze, aluminum, and steel. I ran 4-axis HAAS mills on production jobs and machined hundreds of parts. On the side, I designed a fourth-axis fixture for razor heads and a snap-in 3D-printed fixture that replaced hand masking before sandblasting.`,
     imgs: [`images/cnc-4axis-fixture.jpg`,`images/cnc-parts-foam.webp`,`images/cnc_handles.webp`,`images/reverse_engineering.png`,`images/cnc_project.webp`,`images/sandblaster_cnc.webp`,`images/cnc-parts-calipers.webp`],
     body: [
       [`What it was`, `A summer internship at Kinetic CNC, a production shop that makes high-end razors out of bronze, aluminum, steel, and other metals.`],
@@ -443,6 +373,7 @@ const P = {
   frc2024: {
     title: `FRC robot, 2024 (Neptune)`,
     meta: `Team 2658 · 2024 season (Crescendo) · SolidWorks`,
+    desc: `I designed 3 of 5 mechanisms and built the intake and shooter. The intake was a four-bar that also worked as the indexer, which cut out a whole mechanism and its motors. The robot placed 4th at the San Diego Regional.`,
     imgs: [`images/frc2024-competition.jpg`,`images/frc2024-competitionhang.webp`,`images/frc2024-intake-assembled.jpg`,`images/frc2024-intake-front.jpg`,`images/frc2024-linkage.jpg`,`images/frc2024-real.jpg`,`images/frc2024-shootergood.webp`],
     body: [
       [`What it was`, `Neptune, our robot for the 2024 FRC game. It scored in both the speaker and the amp, climbed, and ran 1 to 4 note autos, with cycle times of 15 to 20 seconds. It weighed 126 lb without bumpers, ran swerve on MK4i modules, and was 24" tall so it could drive under the stage.`],
@@ -453,9 +384,47 @@ const P = {
       [`What I learned`, `Both the twisting and the shooter accuracy problems only showed up once real parts were moving under load, even though the CAD looked fine. That's why I started testing assemblies earlier in the next two seasons.`]
     ]
   },
+  aperture: {
+    title: `Iris aperture for Jeremy Fielding`,
+    meta: `Contract · Feb–May 2026 · Fusion 360`,
+    desc: `Jeremy Fielding, an engineer with a YouTube channel of over a million subscribers, commissioned me to design an iris aperture mechanism for one of his videos. I took it from his brief to the final Fusion 360 model, with all the parts designed to be 3D printed.`,
+    note: `No photos available.`,
+    imgs: [],
+    body: [
+      [`What it was`, `Jeremy Fielding is a mechanical engineer with a YouTube channel of over a million subscribers. He commissioned me to design a custom iris aperture mechanism for one of his videos.`],
+      [`What I did`, `I worked from his brief to the final Fusion 360 model and designed all the parts to be 3D printed. I designed it but didn't build or test it myself.`],
+      [`What I learned`, `Working from someone else's brief and schedule is different from designing for my own team, because the requirements and the deadline are set by the client.`]
+    ]
+  },
+  fan: {
+    title: `Shop fan drawing package`,
+    meta: `Palomar College · 2025 · Creo`,
+    desc: `An 18" shop fan with a tilting stand, modeled and drawn in Creo. The two-sheet assembly drawing has an exploded view and a 24-item BOM, and a separate motor mount drawing has everything a machinist would need to make the part.`,
+    drawing: true,
+    imgs: [`images/fan-assembly-sheet-1.png`,`images/fan-assembly-sheet-2.png`,`images/fan-motor-mount.png`],
+    files: [[`Assembly PDF`,`images/sk5523-1000.pdf`],[`Motor mount PDF`,`images/sk5523-1002.pdf`]],
+    body: [
+      [`What it was`, `An 18" industrial shop fan with a tilting stand for the Palomar College industrial shop. I modeled it and made the drawing package in Creo.`],
+      [`What I did`, `The first sheet of the assembly drawing has an exploded view, item balloons, and a 24-item bill of materials. The second sheet shows the overall size and the tilt positions. I made a separate detail drawing for the motor mount that calls out 6061-T6 aluminum, black anodize, hole sizes, positional dimensions, and tolerances.`],
+      [`Why`, `The assembly drawing and the part drawing are for different people. Someone putting the fan together needs to see how the parts relate, and someone machining the mount needs dimensions and tolerances. Keeping them separate kept the assembly sheet readable.`]
+    ]
+  },
+  edu: {
+    title: `EduEngineering`,
+    meta: `Founder · Jan 2024–Jun 2026`,
+    desc: `A program I started where students find problems in their own schools and communities and build fixes for them. I repaired a school typewriter, assembled exercise bikes for a library, built shelving for a photography classroom, and laser cut pipette holders out of old whiteboards.`,
+    note: `No photos available.`,
+    imgs: [],
+    body: [
+      [`What it was`, `An engineering program built around finding practical problems in schools and communities and fixing them cheaply with whatever materials and tools are available.`],
+      [`Projects I did`, `I repaired a school typewriter, assembled exercise bikes for a library, and designed and built storage shelving for a photography classroom that didn't have any. I also designed pipette holders for a biology class and laser cut them from repurposed whiteboards instead of buying commercial ones, which I estimate saved $200 or more.`],
+      [`Growing it`, `I shared the program online and reached out to FIRST Oregon, who then asked for our materials and how we ran it. It spread to schools in California, Oregon, Texas, and beyond, with an estimated reach of over 1,000 students and faculty.`]
+    ]
+  },
   cycloidal: {
     title: `Cycloidal drive`,
-    meta: `Personal project · SolidWorks`,
+    meta: `Personal project · SolidWorks · CAD only`,
+    desc: `A 14:1 cycloidal drive meant to be cheap and 3D printable. It uses two rotors so the forces from the eccentric cams cancel out, and printed shafts with skateboard bearings instead of machined pins. I haven't printed and tested it yet.`,
     imgs: [`images/cycloidal-drive.webp`,`images/cycloidal-section.webp`],
     body: [
       [`What it was`, `A 14:1 cycloidal drive designed to be cheap and 3D printable.`],
@@ -467,6 +436,7 @@ const P = {
   elevators: {
     title: `Open-source elevators`,
     meta: `Personal project · SolidWorks · GitHub`,
+    desc: `When I was teaching myself mechanism design, I couldn't find good SolidWorks elevator models to learn from. So I worked them out from photos of real robots and made three: cable, chain, and belt driven. They're driven by equations so other teams can resize them.`,
     imgs: [`images/extended_elevator.webp`,`images/Belt-driven_elevator.png`,`images/elevator_explodedview.webp`],
     body: [
       [`What it was`, `Three configurable elevator models for FRC teams: cable driven, chain driven, and two-stage belt driven.`],
@@ -478,6 +448,7 @@ const P = {
   prosthetic: {
     title: `Topology-optimized prosthetic`,
     meta: `Personal project · SolidWorks`,
+    desc: `A lower-limb prosthetic I shaped with topology optimization, trying to cut material while keeping it strong under walking loads. I used the solver result as a starting point and remodeled it into a usable part. It's separate from my Robard Bionics internship.`,
     imgs: [`images/prosthetics-leg1.jpg`,`images/prosthetics-leg2.jpg`,`images/prosthetics-leg3.jpg`],
     body: [
       [`What it was`, `A lower-limb prosthetic I designed on my own, separate from my Robard Bionics internship.`],
@@ -488,7 +459,8 @@ const P = {
   },
   solar: {
     title: `Truck-bed solar tracker`,
-    meta: `Personal project · SolidWorks`,
+    meta: `Personal project · SolidWorks · CAD only`,
+    desc: `Our robotics team's trailer sat out in the sun for days at every competition. I designed a solar tracker to power it that folds down into an F-150 Lightning bed and puts out 900 W when deployed. A lead screw linkage tilts the panels.`,
     imgs: [`images/solarpowerextended.png`,`images/solarpowerclosed.webp`,`images/solarpowerframe.webp`],
     body: [
       [`Why I started it`, `Our robotics team was low on money, and at every competition our trailer sat outside in the sun for days. I wanted a way to power it from the sun instead of paying for power.`],
@@ -499,7 +471,8 @@ const P = {
   },
   frc2018: {
     title: `16-day robot CAD`,
-    meta: `Personal project · SolidWorks`,
+    meta: `Personal project · SolidWorks · CAD only`,
+    desc: `A full robot for the 2018 FRC game, modeled in 16 days during finals to practice top-down assembly. It has a 270° dead-axle arm with a 21:1 two-stage gearbox, a cable climber, a tank drive, and pneumatics.`,
     imgs: [`images/frc2018-full.webp`,`images/frc2018-armrender.jpg`,`images/frc2018-cad.webp`,`images/frc2018extended.webp`],
     body: [
       [`What it was`, `A full robot for the 2018 FRC game that I modeled in 16 days, during finals.`],
@@ -510,100 +483,106 @@ const P = {
   }
 };
 
-document.querySelectorAll('.thumb[data-open]').forEach(t => {
-  const p = P[t.dataset.open];
-  if (p && p.imgs.length) {
-    const b = document.createElement('span');
-    b.className = 'badge';
-    b.textContent = 'View project · ' + p.imgs.length + (p.imgs.length === 1 ? ' photo' : ' photos');
-    t.appendChild(b);
-  }
-});
+const ORDER = [
+  'panluminate','grab','frc2026','cnc',
+  'frc2024','frc2025','fan','elevators','prosthetic','solar','cycloidal','frc2018',
+  'robard','aperture','edu'
+];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-const pv = document.getElementById('pv');
-const pvImg = document.getElementById('pv-img');
-const pvStrip = document.getElementById('pv-strip');
-let cur = null, idx = 0;
+$('#grid').innerHTML = ORDER.map(id => {
+  const p = P[id], n = p.imgs.length;
+  const thumb = n
+    ? `<div class="thumb${p.drawing ? ' drawing' : ''}"><img src="${esc(p.imgs[0])}" alt="${esc(p.title)}" loading="lazy"/>${n > 1 ? `<span class="count">${n} photos</span>` : ''}</div>`
+    : '';
+  const files = p.files ? `<p class="files">${p.files.map(([l,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}</p>` : '';
+  return `<article class="project${n ? '' : ' text'}">${thumb}
+    <h3><button class="card-link" type="button" data-open="${id}">${esc(p.title)}</button></h3>
+    <p class="mono">${esc(p.meta)}</p>
+    <p class="desc">${esc(p.desc)}</p>${files}
+  </article>`;
+}).join('');
 
-function showImg() {
+/* Project viewer */
+const pv = $('#pv'), pvImg = $('#pv-img'), pvStrip = $('#pv-strip');
+let cur = null, idx = 0, lastFocus = null;
+
+function showImg(){
   pvImg.src = cur.imgs[idx];
-  pvImg.alt = cur.title + ' photo ' + (idx + 1);
-  document.getElementById('pv-count').textContent = (idx + 1) + ' / ' + cur.imgs.length;
-  pvStrip.querySelectorAll('img').forEach((t, n) => t.classList.toggle('on', n === idx));
+  pvImg.alt = `${cur.title}, photo ${idx + 1}`;
+  $('#pv-count').textContent = `${idx + 1} / ${cur.imgs.length}`;
+  pvStrip.querySelectorAll('button').forEach((b, n) => b.classList.toggle('on', n === idx));
   const multi = cur.imgs.length > 1;
-  document.getElementById('pv-prev').style.display = multi ? '' : 'none';
-  document.getElementById('pv-next').style.display = multi ? '' : 'none';
+  ['#pv-prev','#pv-next'].forEach(s => $(s).style.display = multi ? '' : 'none');
   pvStrip.style.display = multi ? '' : 'none';
 }
 
-function openProject(id) {
+function openProject(id){
+  if (!P[id]) return;
+  if (!pv.classList.contains('open')) lastFocus = document.activeElement;
   cur = P[id]; idx = 0;
-  document.getElementById('pv-title').textContent = cur.title;
-  document.getElementById('pv-meta').textContent = cur.meta;
+  $('#pv-title').textContent = cur.title;
+  $('#pv-meta').textContent = cur.meta;
 
-  const media = document.getElementById('pv-media');
   pvStrip.innerHTML = '';
-  if (cur.imgs.length) {
-    media.style.display = '';
-    cur.imgs.forEach((src, n) => {
-      const t = document.createElement('img');
-      t.src = src; t.alt = ''; t.loading = 'lazy';
-      t.addEventListener('click', () => { idx = n; showImg(); });
-      pvStrip.appendChild(t);
-    });
-    showImg();
-  } else {
-    media.style.display = 'none';
-  }
-
-  const body = document.getElementById('pv-body');
-  body.innerHTML = '';
-  if (!cur.imgs.length) {
-    const n = document.createElement('p');
-    n.className = 'meta'; n.textContent = cur.note || 'No photos available.';
-    body.appendChild(n);
-  }
-  cur.body.forEach(([h, t]) => {
-    const hh = document.createElement('h4'); hh.textContent = h;
-    const pp = document.createElement('p'); pp.textContent = t;
-    body.append(hh, pp);
+  $('#pv-media').style.display = cur.imgs.length ? '' : 'none';
+  cur.imgs.forEach((src, n) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', `Photo ${n + 1}`);
+    b.innerHTML = `<img src="${esc(src)}" alt="" loading="lazy"/>`;
+    b.addEventListener('click', () => { idx = n; showImg(); });
+    pvStrip.appendChild(b);
   });
+  if (cur.imgs.length) showImg();
 
-  const files = document.getElementById('pv-files');
-  files.innerHTML = '';
-  (cur.files || []).forEach(([label, url]) => {
-    const a = document.createElement('a');
-    a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label;
-    files.appendChild(a);
-  });
+  $('#pv-note').textContent = cur.imgs.length ? '' : (cur.note || 'No photos available.');
+  $('#pv-body').innerHTML = cur.body.map(([h, t]) => `<h4>${esc(h)}</h4><p>${esc(t)}</p>`).join('');
+  $('#pv-files').innerHTML = (cur.files || []).map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('');
+
+  const k = ORDER.indexOf(id), prev = ORDER[(k - 1 + ORDER.length) % ORDER.length], next = ORDER[(k + 1) % ORDER.length];
+  $('#pv-prevp').textContent = '← ' + P[prev].title; $('#pv-prevp').onclick = () => openProject(prev);
+  $('#pv-nextp').textContent = P[next].title + ' →'; $('#pv-nextp').onclick = () => openProject(next);
 
   pv.classList.add('open');
   pv.scrollTop = 0;
   document.body.style.overflow = 'hidden';
+  try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  $('#pv-close').focus();
 }
 
-function closeProject() {
+function closeProject(){
   pv.classList.remove('open');
   document.body.style.overflow = '';
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  if (lastFocus) lastFocus.focus();
 }
-function step(d) {
+
+function step(d){
   if (!cur || cur.imgs.length < 2) return;
   idx = (idx + d + cur.imgs.length) % cur.imgs.length;
   showImg();
 }
 
-document.querySelectorAll('[data-open]').forEach(b =>
-  b.addEventListener('click', () => openProject(b.dataset.open)));
-document.getElementById('pv-close').addEventListener('click', closeProject);
-document.getElementById('pv-prev').addEventListener('click', () => step(-1));
-document.getElementById('pv-next').addEventListener('click', () => step(1));
+document.addEventListener('click', e => { const t = e.target.closest('[data-open]'); if (t) openProject(t.dataset.open); });
+$('#pv-close').addEventListener('click', closeProject);
+$('#pv-prev').addEventListener('click', () => step(-1));
+$('#pv-next').addEventListener('click', () => step(1));
 pv.addEventListener('click', e => { if (e.target === pv) closeProject(); });
 document.addEventListener('keydown', e => {
   if (!pv.classList.contains('open')) return;
   if (e.key === 'Escape') closeProject();
   if (e.key === 'ArrowLeft') step(-1);
   if (e.key === 'ArrowRight') step(1);
+  if (e.key === 'Tab'){
+    const f = [...pv.querySelectorAll('button, a[href]')].filter(el => el.offsetParent !== null);
+    if (e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]){ e.preventDefault(); f[0].focus(); }
+  }
 });
+
+const h = location.hash.slice(1);
+if (P[h]) openProject(h);
 </script>
 </body>
 </html>
