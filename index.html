@@ -28,6 +28,13 @@
   .mono{font-family:var(--mono);font-size:13px;color:var(--muted)}
 
   /* Intro */
+  .intro{display:flex;justify-content:space-between;align-items:flex-start;gap:48px}
+  .portrait{position:relative;width:240px;flex-shrink:0;margin:0 14px 0 0}
+  .portrait::before{content:"";position:absolute;inset:0;border:2px solid var(--accent);border-radius:28px;transform:translate(14px,14px)}
+  .headshot{position:relative;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:6px solid var(--card);border-radius:28px;box-shadow:0 14px 34px rgba(23,25,30,.16)}
+  .badge{position:absolute;left:-30px;bottom:30px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font:500 13px/1 var(--mono);color:var(--ink);white-space:nowrap;box-shadow:0 8px 22px rgba(23,25,30,.18);animation:float 4s ease-in-out infinite}
+  .badge::before{content:"";width:9px;height:9px;border-radius:50%;background:#00356b}
+  @keyframes float{50%{transform:translateY(-8px)}}
   .intro h1{font-size:34px;font-weight:600;letter-spacing:-.02em;margin:0 0 14px}
   .intro p{margin:0 0 6px;color:var(--ink2);max-width:640px}
   .links{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}
@@ -101,25 +108,34 @@
 
   @media (max-width:700px){
     .page{padding-top:44px}
+    .intro{flex-direction:column-reverse;gap:20px}
+    .portrait{width:200px;align-self:center;margin:0 0 14px}
+    .badge{left:-34px;bottom:22px}
     .grid{grid-template-columns:1fr}
     .row{grid-template-columns:1fr;gap:2px}
     #pv{padding:0}
     .pv-box{border-radius:0;min-height:100%;padding:24px 18px}
   }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="page">
 
   <header class="intro">
-    <h1>Simeon Kim</h1>
-    <p>Applied Physics and Mechanical Engineering at Yale, class of 2030. Incredibly interested in robotics, bionics/prosthetics, and physics (quantum, particle, optical).</p>
-    <p>Right now I'm doing research in Yale's GRAB Lab and working on automation at panluminate through the Yale Helix Fellowship.</p>
-    <div class="links">
-      <a href="mailto:simeon.kim@yale.edu">simeon.kim@yale.edu</a>
-      <a href="https://linkedin.com/in/simeon-kim-115855277" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="images/Simeon_Kim_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <div>
+      <h1>Simeon Kim</h1>
+      <p>Applied Physics and Mechanical Engineering at Yale, class of 2030. Incredibly interested in robotics, bionics/prosthetics, and physics (quantum, particle, optical).</p>
+      <p>Right now I'm doing research in Yale's GRAB Lab and working on automation at panluminate through the Yale Helix Fellowship.</p>
+      <div class="links">
+        <a href="mailto:simeon.kim@yale.edu">simeon.kim@yale.edu</a>
+        <a href="https://linkedin.com/in/simeon-kim-115855277" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="images/Simeon_Kim_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <img class="headshot" src="images/Headshot_photo_SK_1.JPG" alt="Simeon Kim" width="1378" height="1611"/>
+      <span class="badge">Yale ’30</span>
     </div>
   </header>
 
