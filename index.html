@@ -163,7 +163,7 @@
         <p class="org">GRAB Lab, Yale University</p>
         <ul>
           <li>Developing a flexure-based force sensor that measures force from visually measured displacement</li>
-          <li>Designing flexure geometries in SolidWorks and using FEA to compare deflection and stress across geometries and materials</li>
+          <li>Designing flexure geometries in SolidWorks, using FEA to compare deflection and stress across geometries and materials, and 3D printing PLA prototypes</li>
         </ul>
       </div>
     </div>
@@ -171,11 +171,12 @@
     <div class="row">
       <div class="mono">Oct 2026 – Present</div>
       <div>
-        <h3>Automation Engineer Fellow</h3>
+        <h3>Automation Engineering Fellow</h3>
         <p class="org">panluminate (Yale Helix Fellowship)</p>
         <ul>
           <li>Selected as 1 of 19 Helix Fellows (8% acceptance) and placed as the automation engineer at an early-stage Yale biotech startup</li>
-          <li>Designing and developing automation systems (details under NDA)</li>
+          <li>Own system design (mechanical, electrical, controls) for a machine that automates antibody staining and washing of expanded tissue samples</li>
+          <li>Redesigning and 3D printing a light sheet microscope sample holder for repeatable positioning and secure handling</li>
         </ul>
       </div>
     </div>
@@ -207,8 +208,8 @@
         <h3>CNC Manufacturing Intern</h3>
         <p class="org">Kinetic CNC</p>
         <ul>
-          <li>Machined and finished hundreds of commercial razor parts in bronze, aluminum, and steel on 4-axis HAAS mills</li>
-          <li>Designed fixtures for machining and sandblasting that improved part-to-part consistency and finish</li>
+          <li>Machined and finished hundreds of commercial razor parts in bronze, aluminum, and steel on 4-axis HAAS mills and a lathe</li>
+          <li>Designed a fourth-axis machining fixture and a 3D-printed sandblasting mask fixture that replaced hand masking</li>
           <li>Inspected parts using GD&amp;T, reverse-engineered components, and did routine machine maintenance</li>
         </ul>
       </div>
@@ -302,43 +303,50 @@ const P = {
   frc2026: {
     title: `FRC robot, 2026`,
     meta: `Team 2658 · 2026 season (REBUILT) · Onshape, SolidWorks`,
-    desc: `I designed 4 of the robot's 8 mechanisms, including the first turreted shooter in our team's history, and led manufacturing and integration. We had never built a turret, a shooter, or a working vision system before, and this robot had all three. Our alliance won the CA District San Diego Event.`,
-    imgs: [`images/frc2026-competition.webp`,`images/frc2026-robot.webp`,`images/frc2026-real.webp`,`images/frc2026-intake.webp`],
+    desc: `I set the robot's overall architecture and designed the drivetrain, turret, shooter, adjustable hood, and climber. The turret was the first in our team's history, and I also led manufacturing and integration. We had never built a turret, a shooter, or a working vision system before, and this robot had all three. Our alliance won the CA District San Diego Event.`,
+    imgs: [`images/frc2026-competition.webp`,`images/frc2026-robot.webp`,`images/frc2026-real.webp`,`images/frc2026-intake.webp`,`images/frc2026-shooter-iso.png`,`images/frc2026-shooter-side.png`,`images/frc2026-shooter-top.png`,`images/frc2026-elevator.jpg`,`images/frc2026-coral.jpg`,`images/frc2026-chassis.jpg`,`images/frc2026-climber.jpg`,`images/frc2026-control-system.png`],
+    files: [[`Control system diagram (PDF)`,`images/frc2026-control-system.pdf`]],
     body: [
       [`What it was`, `Our robot for the 2026 FRC game, where robots collect foam balls, shoot them into a goal, cross obstacles, and climb. It has a 27" × 27" frame, the largest the rules allow, to fit as many balls as possible. It stows at 21.5" tall so it can drive under the field's 22" barrier.`],
       [`Why we went for a turret`, `Our team had just gone through a major restructuring, and we wanted to start the year by doing things we had never done. We see the team as a place to learn, so we picked something hard on purpose. We had never built a turret or any kind of shooter, and we had never had a working vision system. A turreted shooter needed all three, and it was difficult mechanically, electrically, and in software.`],
-      [`What I designed`, `I designed 4 of the robot's 8 mechanisms, including the turreted shooter, the first turret in our team's history. I also led manufacturing and integrated all the subsystems into one robot.`],
-      [`The shooter`, `We prototyped several shooters, including a barrel style and wheeled designs with different wheel types, compressions, and speeds, until we got a shot that was both consistent and long. The final design uses one Kraken X60 flywheel with 4" high-durometer wheels and a brass inertia wheel, so the speed doesn't drop much between shots fired back to back. An adjustable hood on a Kraken X44 changes the shot angle so we can score from anywhere on the field, which also makes us harder to defend. The turret itself is belt driven by a Kraken X44 with a through-bore encoder, with a hard stop that allows about 355° of rotation. Getting it to aim with vision took three cameras on an Orange Pi and a lot of PID tuning, and it ended up being the first working vision system in our team's history.`],
+      [`What I designed`, `I set the overall robot architecture and gave design direction to a four-person design group. I personally designed the drivetrain, the turret, the shooter, the adjustable hood, and the climber. I co-designed the primary indexer, reviewed the secondary indexer and the intake/hopper, and led manufacturing and integration of all the subsystems.`],
+      [`The shooter`, `I sized the shooter and hood with hand calculations and SolidWorks geometry sketches. I worked back from the shot distances and angles we needed, from close range out to the far side of the field, while keeping the robot low enough to fit under the barrier. We prototyped several shooters, including a barrel style and wheeled designs with different wheel types, compressions, and speeds, until we got a shot that was both consistent and long. The final design uses one Kraken X60 flywheel with 4" high-durometer wheels. An adjustable hood on a Kraken X44 changes the shot angle so we can score from anywhere on the field, which also makes us harder to defend. The CAD views above show the turret, shooter, hood, and brass inertia wheel together.`],
+      [`Why a brass inertia wheel`, `In testing, every shot caused a large current spike. With several mechanisms running at once, the total current draw got high enough to risk brownouts. I added a brass inertia wheel so the flywheel stores more energy and holds its speed between back-to-back shots, which reduces how much current the motor pulls to recover.`],
+      [`The turret`, `The turret is belt driven by a Kraken X44 through a 30:120 pulley ratio. A through-bore encoder gives position feedback over our new CANivore-based CAN network. I designed custom pulleys that route balls into the rotating assembly. A hard stop allows about 355° of rotation, but we ran it over 270° because of cable routing (more on that below).`],
+      [`Vision and tuning`, `The turret aims using AprilTags on the field to estimate the robot's position, with three cameras on an Orange Pi. Teammates wrote the vision software. I helped test it and tuned the PID control for the turret and hood. It was the first working vision system in our team's history.`],
       [`Why the turret is off-center`, `I mounted the turret off-center on purpose. Laying it out in CAD showed that this left more room for storing balls. It also narrowed the path from the hopper to the indexer to the shooter, so balls fed in one at a time instead of jamming at the entrance, which kept the fire rate up.`],
-      [`Designing for repairs`, `In 2025, electrical failures and hard-to-reach parts cost us a lot of time. So this year all the electronics sit low in the drivetrain under a clear plate, where we can get to them in the pits. The turret sits on a pinned pivot. Pulling the pin lets the whole turret rotate 90° out of the way to reach the parts underneath it, the shooter indexer, and the wiring.`],
+      [`Designing for repairs`, `In 2025, electrical failures and hard-to-reach parts cost us a lot of time. So this year I planned the wire routes before assembly, labeled the wiring, and put all the electronics low in the drivetrain under a clear plate, where we can get to them in the pits. The turret sits on a pinned pivot. Pulling the pin lets the whole turret rotate 90° out of the way to reach the parts underneath it, the shooter indexer, and the wiring. I also co-designed the primary indexer to pivot, so the battery could sit underneath it and stay accessible. That freed up room for a hopper that holds about 50 balls. The full control system is laid out in the diagram above.`],
       [`Analysis and manufacturing`, `I ran FEA and topology optimization on the drivetrain to take out weight without losing strength. I also designed most of the structure as bent sheet metal, which gave us much more consistent parts than our earlier methods.`],
-      [`Results`, `We had one electrical issue all season. Our alliance won the CA District San Diego Event, the team's first event win since 2018 and only the second in its 18-year history.`],
+      [`The climber`, `I designed a climber for competition, driven by two Kraken X60s with a through-bore encoder for position. We never used it on the field, but the CAD is shown above.`],
+      [`Results`, `The robot fires about 7 balls per second from a hopper that holds about 50. We had one electrical issue all season. Our alliance won the CA District San Diego Event, the team's first event win since 2018 and only the second in its 18-year history.`],
       [`What I'd change`, `The turret could rotate about 355°, but we kept it at 270°. The cables didn't have a defined path as it spun, so they shifted around in the cable chain and caught on things. A properly constrained cable path or a slip ring would have let us use the full range. Next time I'd design the cable routing first, before the rest of the turret.`]
     ]
   },
   grab: {
     title: `Vision-based force sensor`,
     meta: `GRAB Lab, Yale · Nov 2026–present · SolidWorks, FEA, 3D printing`,
-    desc: `I'm designing a flexure-based sensor that measures all six force and moment components on an object, most likely a finger, from how far the flexure visibly moves. I'm testing flexure geometries, chiral structures, and metamaterials in SolidWorks and FEA, then 3D printing prototypes.`,
+    desc: `I'm designing a flexure-based sensor meant to measure all six force and moment components on an object, most likely a finger, from how far the flexure visibly moves. I'm testing flexure geometries, chiral structures, and metamaterials in SolidWorks and FEA, then 3D printing prototypes.`,
     note: `Photos and more info coming soon.`,
     imgs: [],
     body: [
       [`What it is`, `A research project in Yale's GRAB Lab to build a sensor that measures force from mechanical displacement. A flexure deforms under load, a camera measures how far it moves, and that motion is used to work out the forces. The goal is to measure all six components, the three forces (Fx, Fy, Fz) and the three moments (Mx, My, Mz), on an object that will most likely be a finger.`],
       [`What I'm doing`, `I'm designing flexure mechanisms in SolidWorks and using FEA to compare how different geometries and materials deflect and how much stress they take. I'm also looking into metamaterials, chiral structures, and out-of-plane geometries, and 3D printing prototypes to test the ideas that look promising.`],
       [`The hard part so far`, `The camera looks at the sensor from above, in the xy plane. Fx, Fy, and Mz mostly move the flexure within that plane, so the camera can see them. Fz, Mx, and My mostly push it up, down, or tilt it, which barely shows up from above. The main challenge right now is finding a geometry that turns those three into displacements the camera can actually see.`],
-      [`Status`, `In progress. I'll add results, photos, and prototypes here as the project moves along.`]
+      [`Prototypes and materials`, `I've designed and 3D printed several PLA prototypes. Printing them showed me how much print orientation changes a flexure's stiffness and strength. As the geometry and requirements get clearer, I'm considering TPU and machined aluminum as alternatives.`],
+      [`Status`, `In progress. Measuring all six components is the goal, not a result yet. I'll add results, photos, and prototypes here as the project moves along.`]
     ]
   },
   panluminate: {
     title: `Lab automation at panluminate`,
     meta: `Yale Helix Fellowship · Oct 2026–present`,
-    desc: `I'm an automation engineering intern at panluminate, an early-stage biotech startup. I'm prototyping a machine that automatically stains expanded tissue samples with antibodies and washes them over several cycles, and redesigning the sample holder for their new light sheet microscope.`,
+    desc: `Through the Yale Helix Fellowship, I own the system design (mechanical, electrical, and controls) for a machine at panluminate, an early-stage biotech startup. The machine automatically stains expanded tissue samples with antibodies and washes them over several cycles. I'm also redesigning the sample holder for their new light sheet microscope.`,
     note: `Photos and more info coming soon.`,
     imgs: [],
     body: [
       [`What it is`, `Through the Yale Helix Fellowship, I'm the automation engineer at panluminate, an early-stage Yale biotech startup. I'm working on two devices that are both meant to be sold commercially.`],
       [`Antibody staining and washing machine`, `Staining expanded tissue samples with antibodies is slow and repetitive. Antibodies are pumped in, the tissue is washed, and this repeats for several cycles. I'm prototyping a machine that does the whole process automatically. It has to use as little antibody as possible, because antibodies are expensive. It also has to hold the samples at a controlled temperature, so the antibodies diffuse through the tissue faster and more completely. I'm currently looking at a peristaltic pump for moving the fluids, along with the other parts.`],
-      [`Light sheet microscope sample holder`, `I'm also redesigning the sample holder for panluminate's new light sheet microscope.`],
+      [`What I'm responsible for`, `I'm responsible for the whole system design: the mechanical subsystems, the electrical architecture, and the control software. The machine combines pumps, valves, and heating under Arduino control, with a touchscreen interface for running the process.`],
+      [`Light sheet microscope sample holder`, `I'm also redesigning and 3D printing prototypes of the sample holder for panluminate's new light sheet microscope. The goals are repeatable sample positioning, secure handling, and a holder that's easier to use and to make.`],
       [`Status`, `Both are in the prototyping stage. I'll add more here as I'm able to share it.`]
     ]
   },
@@ -346,7 +354,7 @@ const P = {
     title: `FRC robot, 2025`,
     meta: `Team 2658 · 2025 season (Reefscape) · Onshape, SolidWorks`,
     desc: `I designed 4 of 7 mechanisms: the swerve drive, hopper, arm, and a two-stage cascading cable elevator, our team's first multi-stage elevator. The cables kept coming off the lower pulleys and the electrical layout caused repeated failures, and fixing those drove most of my 2026 design.`,
-    imgs: [`images/frc2025-competition.webp`,`images/frc2025-render.webp`,`images/frc2025-cad.webp`,`images/frc2025-elevator.webp`,`images/frc2026-elevator.jpg`,`images/frc2026-coral.jpg`,`images/frc2026-chassis.jpg`,`images/frc2026-climber.jpg`],
+    imgs: [`images/frc2025-competition.webp`,`images/frc2025-render.webp`,`images/frc2025-cad.webp`,`images/frc2025-elevator.webp`],
     body: [
       [`What it was`, `Our robot for the 2025 FRC game, built in a six-week season.`],
       [`What I designed`, `I designed 4 of the 7 mechanisms: the swerve drive, the hopper, the arm, and the elevator. The elevator was only the second in our team's history and our first multi-stage one. I also led manufacturing.`],
@@ -381,7 +389,7 @@ const P = {
     body: [
       [`What it was`, `A summer internship at Kinetic CNC, a production shop that makes high-end razors out of bronze, aluminum, steel, and other metals.`],
       [`What I did`, `I ran 4-axis HAAS mills and machined and finished hundreds of parts to spec. I also did machine setup, routine maintenance, and inspection using GD&T.`],
-      [`Reverse engineering`, `The company that made one of the shop's parts had been acquired, so there was no CAD for it. I measured the sample with calipers and rebuilt it in SolidWorks. The shape needed a loft and several angled extrusions, so I had to work out the geometry from the measurements and how the surfaces transitioned.`],
+      [`Reverse engineering`, `The company that made one of the shop's parts had been acquired, so there was no CAD for it. I only had incomplete drawings, so I filled in the gaps by measuring the physical part with calipers and rebuilt it in SolidWorks. The shape needed a loft and several angled extrusions, so I had to work out the geometry from the measurements and how the surfaces transitioned.`],
       [`Fixtures`, `I designed a modular fourth-axis fixture that held razor heads with toe tabs on offset planes, so the machine could reach features that were otherwise hard to cut. I also made a snap-in, compliant 3D-printed fixture that masked the handle before sandblasting, which replaced masking by hand.`],
       [`What I learned`, `A fixture has to work for the person loading it, not just for the machine. I had to think about how the operator would clamp the part, not only whether the tool could reach it.`]
     ]
@@ -389,12 +397,16 @@ const P = {
   frc2024: {
     title: `FRC robot, 2024 (Neptune)`,
     meta: `Team 2658 · 2024 season (Crescendo) · SolidWorks`,
-    desc: `I designed 3 of 5 mechanisms and built the intake and shooter. The intake was a four-bar that also worked as the indexer, which cut out a whole mechanism and its motors. The robot placed 4th at the San Diego Regional.`,
-    imgs: [`images/frc2024-competition.jpg`,`images/frc2024-competitionhang.webp`,`images/frc2024-intake-assembled.jpg`,`images/frc2024-intake-front.jpg`,`images/frc2024-linkage.jpg`,`images/frc2024-real.jpg`,`images/frc2024-shootergood.webp`],
+    desc: `I designed 3 of 5 mechanisms (the intake/indexer, shooter, and shooter pivot) and built all three. The intake was a four-bar that also worked as the indexer, which cut out a whole mechanism and its motors. The robot placed 4th at the San Diego Regional.`,
+    imgs: [`images/frc2024-competition.jpg`,`images/frc2024-competitionhang.webp`,`images/frc2024-intake-assembled.jpg`,`images/frc2024-intake-front.jpg`,`images/frc2024-linkage.jpg`,`images/frc2024-real.jpg`,`images/frc2024-shootergood.webp`,`images/frc2024-shooter-pivot.png`,`images/frc2024-priority-list.png`],
     body: [
       [`What it was`, `Neptune, our robot for the 2024 FRC game. It scored in both the speaker and the amp, climbed, and ran 1 to 4 note autos, with cycle times of 15 to 20 seconds. It weighed 126 lb without bumpers, ran swerve on MK4i modules, and was 24" tall so it could drive under the stage.`],
-      [`What I designed`, `I designed 3 of the 5 mechanisms and built the intake and shooter. A teammate designed the shooter, and I led its testing.`],
+      [`Planning`, `Before designing anything, the team ranked every feature as need, want, if time permits, or never (the priority list is in the photos above). Swerve, a ground intake that worked from anywhere, speaker and amp scoring, and a climb were needs. Buddy climbing and scoring in the trap while hanging were ruled out, which kept the design focused on fast cycles.`],
+      [`What I designed`, `I designed 3 of the 5 mechanisms: the combined intake/indexer, the shooter, and the shooter pivot. I also built all three and led the shooter's testing.`],
       [`The intake`, `I wanted the intake to also be the indexer, which got rid of a whole mechanism and the motors that came with it. I picked a four-bar linkage because its start and end positions are very different: it reaches outside the frame to pick up notes, then swings back inside to feed the shooter. It also has a short vertical profile, which kept the robot low enough to fit under the stage. Getting that path right took a lot of geometry sketches in SolidWorks. I also used FEA and topology optimization for the first time, on the linkages, to take out material while keeping them strong enough.`],
+      [`The shooter`, `I designed a dual-flywheel shooter with a separate feeder. Its geometry accepted notes straight from the intake/indexer and supported shots at different angles.`],
+      [`The shooter pivot`, `I designed a chain-driven shooter pivot on a dead axle, which gave adjustable shot angles while keeping the assembly rigid. A 60° hard stop set the angle for close-range subwoofer shots.`],
+      [`Building it`, `I fabricated and assembled the intake, shooter, and shooter pivot with the team's in-house equipment. I also secured sponsor support and sent manufacturing drawings for selected parts to an outside supplier.`],
       [`What went wrong`, `The first intake was driven from only one side. Under load it twisted and kept failing, so I added a motor on the opposite side to balance it. At one competition the intake shattered on the field and we had no spares. We put it back together with a 3D-printed winch part as a spacer, a scrap piece of sheet metal, and duct tape, and it worked. Testing the shooter also showed that vibration and play in the assembly were hurting accuracy.`],
       [`Results`, `Neptune placed 4th at the San Diego Regional, the second-best finish in our team's history.`],
       [`What I learned`, `Both the twisting and the shooter accuracy problems only showed up once real parts were moving under load, even though the CAD looked fine. That's why I started testing assemblies earlier in the next two seasons.`]
@@ -420,9 +432,9 @@ const P = {
     imgs: [`images/fan-assembly-sheet-1.png`,`images/fan-assembly-sheet-2.png`,`images/fan-motor-mount.png`],
     files: [[`Assembly PDF`,`images/sk5523-1000.pdf`],[`Motor mount PDF`,`images/sk5523-1002.pdf`]],
     body: [
-      [`What it was`, `An 18" industrial shop fan with a tilting stand for the Palomar College industrial shop. I modeled it and made the drawing package in Creo.`],
+      [`What it was`, `An 18" industrial shop fan with a tilting stand for the Palomar College industrial shop. I modeled each part from the supplied course drawings, assembled it, and recreated the drawing package in Creo.`],
       [`What I did`, `The first sheet of the assembly drawing has an exploded view, item balloons, and a 24-item bill of materials. The second sheet shows the overall size and the tilt positions. I made a separate detail drawing for the motor mount that calls out 6061-T6 aluminum, black anodize, hole sizes, positional dimensions, and tolerances.`],
-      [`Why`, `The assembly drawing and the part drawing are for different people. Someone putting the fan together needs to see how the parts relate, and someone machining the mount needs dimensions and tolerances. Keeping them separate kept the assembly sheet readable.`]
+      [`What I learned`, `Recreating a full drawing package showed me how assembly drawings and part drawings serve different people. Someone putting the fan together needs to see how the parts relate, and someone machining the mount needs dimensions and tolerances.`]
     ]
   },
   edu: {
@@ -452,7 +464,7 @@ const P = {
   elevators: {
     title: `Open-source elevators`,
     meta: `Personal project · SolidWorks · GitHub`,
-    desc: `When I was teaching myself mechanism design, I couldn't find good SolidWorks elevator models to learn from. So I worked them out from photos of real robots and made three: cable, chain, and belt driven. They're driven by equations so other teams can resize them.`,
+    desc: `When I was teaching myself mechanism design, I couldn't find good SolidWorks elevator models to learn from. So I worked them out from photos of real robots and made three: cable, chain, and belt driven. Height, length, and width are driven by equations, so other teams can resize them for their own robot.`,
     imgs: [`images/extended_elevator.webp`,`images/Belt-driven_elevator.png`,`images/elevator_explodedview.webp`],
     body: [
       [`What it was`, `Three configurable elevator models for FRC teams: cable driven, chain driven, and two-stage belt driven.`],
@@ -464,24 +476,25 @@ const P = {
   prosthetic: {
     title: `Topology-optimized prosthetic`,
     meta: `Personal project · SolidWorks`,
-    desc: `A lower-limb prosthetic I shaped with topology optimization, trying to cut material while keeping it strong under walking loads. I used the solver result as a starting point and remodeled it into a usable part. It's separate from my Robard Bionics internship.`,
+    desc: `A lower-limb prosthetic I shaped with topology optimization, trying to cut material while keeping it strong under walking loads. I used the solver result as a starting point, remodeled it into a usable part, and printed several PLA iterations for limited testing. It's separate from my Robard Bionics internship.`,
     imgs: [`images/prosthetics-leg1.jpg`,`images/prosthetics-leg2.jpg`,`images/prosthetics-leg3.jpg`],
     body: [
       [`What it was`, `A lower-limb prosthetic I designed on my own, separate from my Robard Bionics internship.`],
-      [`What I did`, `I ran topology optimization in SolidWorks to remove material from low-stress areas, so the shape follows the load paths instead of being a solid block. I then remodeled the result into a coherent part.`],
+      [`What I did`, `I ran topology optimization in SolidWorks to remove material from low-stress areas, so the shape follows the load paths instead of being a solid block. I then remodeled the result into a coherent part and ran several FEA studies to compare stress and deformation across iterations.`],
+      [`Prototypes`, `I printed several iterations in PLA, the material I had available, and did limited physical testing. These were learning prototypes, not a validated prosthetic.`],
       [`Why`, `The goal was to use less material while keeping the part strong under walking loads.`],
-      [`What I learned`, `The solver output isn't a finished part. It's a direction, and it still takes judgment to turn it into something that could be made and used. This is CAD only and hasn't been tested.`]
+      [`What I learned`, `The solver output isn't a finished part. It's a direction, and it still takes judgment to turn it into something that could be made and used.`]
     ]
   },
   solar: {
     title: `Truck-bed solar tracker`,
     meta: `Personal project · SolidWorks · CAD only`,
-    desc: `Our robotics team's trailer sat out in the sun for days at every competition. I designed a solar tracker to power it that folds down into an F-150 Lightning bed and puts out 900 W when deployed. A lead screw linkage tilts the panels.`,
+    desc: `Our robotics team's trailer sat out in the sun for days at every competition. I designed a solar tracker to power it that folds down into an F-150 Lightning bed and carries ten 100 W panels (1,000 W rated). Driving the center panels unfolds the outer ones through a linked mechanism, and a lead screw linkage tilts the array toward the sun.`,
     imgs: [`images/solarpowerextended.png`,`images/solarpowerclosed.webp`,`images/solarpowerframe.webp`],
     body: [
       [`Why I started it`, `Our robotics team was low on money, and at every competition our trailer sat outside in the sun for days. I wanted a way to power it from the sun instead of paying for power.`],
-      [`Requirements`, `It had to fold down completely into the bed of an F-150 Lightning so it could travel with the team, and it had to deliver 900 W when deployed. I also wanted it cheap, with machined parts that only need two-axis machining.`],
-      [`What I did`, `I designed a lead screw driven linkage that tilts the panels toward the sun and folds back into the bed. I modeled both the stowed and deployed positions so I could check the packaging and the motion at the same time.`],
+      [`Requirements`, `It had to fold down completely into the bed of an F-150 Lightning so it could travel with the team, and it had to carry ten 100 W panels, 1,000 W rated, when deployed. I also wanted it cheap, with machined parts that only need two-axis machining.`],
+      [`What I did`, `I linked the center and outer panels through meshing elements, so driving the center panels also extends the outer ones and all the sections deploy together. A lead screw driven linkage tilts the panels toward the sun and folds back into the bed. I modeled both the stowed and deployed positions so I could check the packaging and the motion at the same time.`],
       [`Status`, `It's modeled in SolidWorks, not built.`]
     ]
   },
@@ -493,7 +506,8 @@ const P = {
     body: [
       [`What it was`, `A full robot for the 2018 FRC game that I modeled in 16 days, during finals.`],
       [`Why`, `I wanted practice with top-down assembly and with a lot of different mechanisms in one design. The short deadline was on purpose.`],
-      [`What I did`, `The robot has a 270° arm on a dead axle with a 21:1 two-stage gearbox, a two-stage cable elevator for climbing, a tank drive, and pneumatic arms. I used a dead axle so the shaft wouldn't bend under load, and I ran static FEA on some of the structural parts.`],
+      [`What I did`, `The robot has a 270° arm on a dead axle with a 21:1 two-stage gearbox, a two-stage cable elevator for climbing, a tank drive, and pneumatic arms. I used a dead axle so the shaft wouldn't bend under load. I organized the assembly by subsystem and kept a separate list of off-the-shelf parts.`],
+      [`Elevator and climb`, `Our team had never built a multi-stage elevator, so I researched how they work and designed one for this robot, fitting it together with the 270° arm. That research later fed into our 2025 elevator. I ran FEA on the buddy-climb structure to check that it could support a 130 lb robot.`],
       [`What I learned`, `Modeling everything top-down showed me how much the subsystems compete for space. The deadline forced me to decide what actually deserved my time. It was never built.`]
     ]
   }
